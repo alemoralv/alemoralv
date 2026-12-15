@@ -7,19 +7,11 @@
   if (!hero) return;
   var reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
   var fine = window.matchMedia('(hover: hover) and (pointer: fine)');
-  var path = hero.querySelector('[data-path-line]');
-  var endpoint = hero.querySelector('[data-path-end]');
-  var reset = hero.querySelector('.path-reset');
-  var status = hero.querySelector('.path-status');
-  var sketch = hero.querySelector('[data-chance-path]');
   var frame = 0;
   var pointerFrame = 0;
   var heroHeight = 1;
   var heroTop = 0;
-  var sketchFinish = 1;
   var viewportHeight = window.innerHeight;
-  var draws = 0;
-  var drawAnimation = null;
 
   if (window.ScrollCraft) window.ScrollCraft.mount(document.body);
 
@@ -30,9 +22,6 @@
     heroHeight = rect.height;
     heroTop = rect.top + window.scrollY;
     viewportHeight = window.innerHeight;
-    // On phones the portrait follows a long biography; its path finishes
-    // drawing as that actual sketch enters, not before it is in view.
-    sketchFinish = sketch.getBoundingClientRect().bottom + window.scrollY - viewportHeight * 0.84;
     schedule();
   }
 
@@ -40,38 +29,10 @@
     frame = 0;
     var progress = reduced.matches ? 0 : clamp((window.scrollY - heroTop) / heroHeight, 0, 1);
     hero.style.setProperty('--hero-p', progress.toFixed(4));
-    var reveal = reduced.matches || draws > 0 ? 1 : clamp(1 - (sketchFinish - window.scrollY) / (viewportHeight * 0.5), 0.28, 1);
-    path.style.strokeDasharray = '1';
-    path.style.strokeDashoffset = String(1 - reveal);
-    endpoint.style.opacity = reveal >= 0.99 ? '1' : '0';
   }
 
   function schedule() {
     if (!frame) frame = requestAnimationFrame(paint);
-  }
-
-  function newPath() {
-    // An illustrative finite random walk. It is not a plotted research result.
-    var y = 57;
-    var d = 'M12 57';
-    for (var i = 1; i <= 40; i++) {
-      y += (Math.random() - 0.5) * 22;
-      // Reflect at the paper edges to keep the sketch inside its frame.
-      if (y < 14) y = 28 - y;
-      if (y > 91) y = 182 - y;
-      d += 'L' + (12 + i * 7.9).toFixed(1) + ' ' + y.toFixed(1);
-    }
-    if (drawAnimation) drawAnimation.cancel();
-    path.setAttribute('d', d);
-    endpoint.setAttribute('cy', y.toFixed(1));
-    draws++;
-    paint();
-    if (!reduced.matches && path.animate) {
-      drawAnimation = path.animate([{ strokeDashoffset: 1 }, { strokeDashoffset: 0 }], {
-        duration: 440, easing: 'cubic-bezier(.16,1,.3,1)'
-      });
-    }
-    status.textContent = 'New random path drawn. Path ' + draws + '.';
   }
 
   function clearPointer() {
@@ -93,12 +54,9 @@
     });
   }, { passive: true });
   hero.addEventListener('pointerleave', clearPointer);
-  reset.hidden = false;
-  reset.addEventListener('click', newPath);
   window.addEventListener('scroll', schedule, { passive: true });
   window.addEventListener('resize', measure, { passive: true });
   reduced.addEventListener('change', function () {
-    if (drawAnimation) drawAnimation.cancel();
     clearPointer();
     measure();
   });

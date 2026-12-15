@@ -26,7 +26,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900;1,62..125,100..900&family=Caveat:wght@400;500;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,300..700;1,8..60,300..700&family=Caveat:wght@400;500;600&display=swap" rel="stylesheet">
 
     <link rel="stylesheet" href="assets/scrollcraft/scrollcraft.css">
     <link rel="stylesheet" href="board.css">
@@ -35,6 +35,7 @@
     <link rel="stylesheet" href="mosaic.css">
     <link rel="stylesheet" href="reading-daylight.css">
     <link rel="stylesheet" href="reading-tools.css">
+    <link rel="stylesheet" href="finish.css">
 
     <script>
         /* Set before first paint so the armed entrance never flashes
@@ -125,8 +126,8 @@
                 </p>
             </div>
             <nav class="reading-jumps" aria-label="On this page">
-                <a href="#thesis">Master's Thesis <span aria-hidden="true">↗</span></a>
-                <a href="#notes">Notes <span aria-hidden="true">↗</span></a>
+                <a href="#notes">Notes <span aria-hidden="true">↓</span></a>
+                <a href="#thesis">Master's Thesis <span aria-hidden="true">↓</span></a>
             </nav>
             </div>
             <figure class="reading-sketch">
@@ -141,6 +142,26 @@
         <div class="chalk-plane" data-chalk-plane aria-hidden="true"></div>
 
     <main id="reading" class="work">
+
+        <section id="notes" class="sheet" data-sc-act="flow">
+
+            <header class="sheet-head">
+                <h2 class="sheet-title">Notes</h2>
+                <span class="sheet-tally" aria-hidden="true">3 notes</span>
+            </header>
+
+            <noscript><p class="reading-fallback-note">Open the original note files below.</p></noscript>
+            <!-- reading.js replaces this list with one preview per note. Each
+                 preview opens the whole note in a window over the page. -->
+            <div id="tim-posts-container" class="reading-notes">
+                <ul class="reading-fallback">
+                    <li><a href="tim-posts/fractagon-convergence-theorem.html">Fractagon Convergence Theorem</a></li>
+                    <li><a href="tim-posts/fyodorov-bouchaud-formula.html">Fyodorov-Bouchaud Formula</a></li>
+                    <li><a href="tim-posts/bounded-spectral-theorem.html">From Borel Functional Calculus to the Bounded Spectral Theorem</a></li>
+                </ul>
+            </div>
+
+        </section>
 
         <section id="thesis" class="sheet" data-sc-act="flow">
 
@@ -189,24 +210,6 @@
         </div>
         </section>
 
-        <section id="notes" class="sheet" data-sc-act="flow">
-
-            <header class="sheet-head">
-                <h2 class="sheet-title">Notes</h2>
-                <span class="sheet-tally" aria-hidden="true">3 notes</span>
-            </header>
-
-            <noscript><p class="reading-fallback-note">Open the original note files below.</p></noscript>
-            <div id="tim-posts-container" class="reading-notes">
-                <ul class="reading-fallback">
-                    <li><a href="tim-posts/fractagon-convergence-theorem.html">Fractagon Convergence Theorem</a></li>
-                    <li><a href="tim-posts/fyodorov-bouchaud-formula.html">Fyodorov-Bouchaud Formula</a></li>
-                    <li><a href="tim-posts/bounded-spectral-theorem.html">From Borel Functional Calculus to the Bounded Spectral Theorem</a></li>
-                </ul>
-            </div>
-
-        </section>
-
     </main>
 
     <footer class="colophon">
@@ -220,69 +223,14 @@
     </div><!-- /.region -->
 
     <script>
-        function syncReadingDisclosures() {
-            document.querySelectorAll('#tim-posts-container .blog-card').forEach((card, index) => {
-                const button = card.querySelector('.blog-toggle-btn');
-                const content = card.querySelector('.blog-content');
-                if (!button || !content) return;
-                const expanded = card.classList.contains('expanded');
-                content.id = 'reading-note-' + (index + 1);
-                button.setAttribute('aria-controls', content.id);
-                content.setAttribute('aria-hidden', String(!expanded));
-                content.inert = !expanded;
-            });
-        }
-        document.getElementById('tim-posts-container').addEventListener('click', (event) => {
-            const button = event.target.closest('.blog-toggle-btn');
-            if (!button) return;
-            syncReadingDisclosures();
-            // All notes are included in the single coordinated startup pass.
-            // Opening a disclosure changes visibility, not mathematical source.
-            // The existing toggleBlog handler refreshes geometry after opening.
+        /* reading.js fetches the notes and builds their previews and
+           windows. MathJax waits on this promise so that its first pass
+           sees every note; the timeout keeps the page's own mathematics
+           from waiting forever if the notes cannot be fetched. */
+        window.__timPostsReady = new Promise(function (resolve) {
+            window.__timPostsResolve = resolve;
+            setTimeout(resolve, 8000);
         });
-
-        async function loadTimPosts() {
-            const container = document.getElementById('tim-posts-container');
-
-            try {
-                const response = await fetch('tim-posts/posts.json');
-                if (!response.ok) throw new Error('The note index could not be loaded.');
-                const posts = await response.json();
-
-                const htmlParts = await Promise.all(
-                    posts.map(async (path) => {
-                        const postResponse = await fetch(path);
-                        if (!postResponse.ok) throw new Error('A note could not be loaded: ' + path);
-                        return postResponse.text();
-                    })
-                );
-
-                container.innerHTML = htmlParts.join('\n');
-
-                /* Each note takes its file name as its address, so
-                   thinking-in-measures.html#fyodorov-bouchaud-formula
-                   opens that note. reading.js follows the address. */
-                container.querySelectorAll('.blog-card').forEach((card, index) => {
-                    if (posts[index]) card.id = posts[index].split('/').pop().replace(/\.html$/, '');
-                });
-                syncReadingDisclosures();
-
-            } catch (error) {
-                const message = document.createElement('p');
-                message.className = 'reading-error';
-                message.textContent = 'The notes could not be opened here. The original files are available below.';
-                container.prepend(message);
-                console.error('Failed to load Thinking in Measures posts:', error);
-            } finally {
-                /* The notes arrive after first paint, so the board has to be
-                   re-measured against them and the new rows armed. */
-                if (window.__chalkRefresh) window.__chalkRefresh();
-            }
-        }
-
-        // The container is already parsed. Share the fetch promise with MathJax
-        // so its first typesetting pass always sees the complete note markup.
-        window.__timPostsReady = loadTimPosts();
     </script>
 
     <script>

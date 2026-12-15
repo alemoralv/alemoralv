@@ -1,14 +1,22 @@
 /* ==============================================================
-   reading.js — the reader's instruments for Thinking in Measures
+   reading.js — Thinking in Measures as a blog
 
-   A note is several thousand pixels of mathematics inside a
-   disclosure. This gives each one an address, a table of contents,
-   a way out at the bottom, and a line of progress under the index.
-   It never edits a note's words: headings are read, not rewritten,
-   and every control is added around the text.
+   The notes live in tim-posts/ as head-less fragments. This reads
+   them and builds two things from each, without changing a word:
 
-   Depends on the page's own loader (window.__timPostsReady,
-   window.__timMathReady) and on toggleBlog from chalkboard.js.
+   a PREVIEW   one card in a three-across grid: subject, title, the
+               note's first paragraph and its first equation.
+   a WINDOW    the whole note in a <dialog> that opens over the page
+               from the card that was pressed, and closes back to it.
+
+   A note keeps its file name as its address, so
+   thinking-in-measures.html#fyodorov-bouchaud-formula opens that
+   note, Back closes it, and a section is #…-s3.
+
+   Motion follows three rules. It starts on the press, not after it.
+   It can be reversed at any moment, because open and closed are two
+   states of one transition rather than two animations. And a window
+   leaves the way it came.
    ============================================================== */
 (function () {
   'use strict';
@@ -16,61 +24,105 @@
   var container = document.getElementById('tim-posts-container');
   if (!container) return;
 
+  var ready = window.__timPostsResolve || function () {};
   var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-  var progress = null;
-  var ticking = false;
+  var notes = {};
+  var order = [];
+  var current = null;
+  var closeTimer = 0;
+  var CLOSE_MS = 300;
 
-  function cards() {
-    return Array.prototype.slice.call(container.querySelectorAll('.blog-card'));
-  }
-
-  function titleOf(card) {
-    var span = card.querySelector('.blog-toggle-btn > span');
-    return span ? span.textContent.trim() : '';
+  function el(tag, className, text) {
+    var node = document.createElement(tag);
+    if (className) node.className = className;
+    if (text != null) node.textContent = text;
+    return node;
   }
 
   /* -----------------------------------------------------------
-     Opening and closing
-
-     toggleBlog owns the state. These wrap it so a note can be
-     opened from an address and closed from its last line without
-     leaving the reader somewhere arbitrary on the page.
+     Reading a fragment
      ----------------------------------------------------------- */
 
-  function sync() {
-    if (typeof window.syncReadingDisclosures === 'function') window.syncReadingDisclosures();
-  }
+  function read(html, path) {
+    var holder = document.createElement('template');
+    holder.innerHTML = html;
+    var source = holder.content.querySelector('.blog-card');
+    var content = source && source.querySelector('.blog-content');
+    if (!content) return null;
 
-  function setOpen(card, open) {
-    var button = card.querySelector('.blog-toggle-btn');
-    if (!button || card.classList.contains('expanded') === open) return;
-    if (typeof window.toggleBlog === 'function') window.toggleBlog(button);
-    sync();
-  }
+    var titleEl = source.querySelector('.blog-toggle-btn > span');
+    var metaEl = content.querySelector('.blog-meta');
+    var meta = metaEl ? metaEl.textContent.trim() : '';
+    var cut = meta.indexOf(' - ');
 
-  function setAddress(id) {
-    if (!window.history || !history.replaceState) return;
-    var url = location.pathname + location.search + (id ? '#' + id : '');
-    history.replaceState(null, '', url);
-  }
-
-  function closeFromInside(card) {
-    /* Bring the title to the top first: the note then folds away
-       beneath it and the reader stays where the title is. */
-    card.scrollIntoView({ block: 'start', behavior: 'instant' });
-    setOpen(card, false);
-    if (location.hash === '#' + card.id) setAddress('');
-    var button = card.querySelector('.blog-toggle-btn');
-    if (button) button.focus({ preventScroll: true });
-    /* If anything moved the page while the note folded, put the
-       title back where the reader was left. */
-    setTimeout(function () {
-      var top = card.getBoundingClientRect().top;
-      if (top < 0 || top > window.innerHeight * 0.5) {
-        card.scrollIntoView({ block: 'start', behavior: 'instant' });
+    /* The preview takes the first real paragraph, not the line that
+       only links the PDF. */
+    var lead = null;
+    for (var i = 0; i < content.children.length; i++) {
+      var child = content.children[i];
+      if (child.tagName === 'P' && child !== metaEl && child.textContent.trim().length > 120) {
+        lead = child;
+        break;
       }
-      schedule();
-    }, 420);
+    }
+    var equation = content.querySelector('.blog-equation');
+
+    return {
+      id: path.split('/').pop().replace(/\.html$/, ''),
+      title: titleEl ? titleEl.textContent.trim() : '',
+      meta: meta,
+      time: cut > -1 ? meta.slice(0, cut) : meta,
+      topics: cut > -1 ? meta.slice(cut + 3) : '',
+      leadHTML: lead ? lead.innerHTML : '',
+      equationTeX: equation ? equation.textContent : '',
+      metaEl: metaEl,
+      content: content
+    };
+  }
+
+  /* -----------------------------------------------------------
+     The preview
+     ----------------------------------------------------------- */
+
+  function buildCard(note) {
+    var item = el('li', 'note-grid-item');
+    var card = el('a', 'note-card');
+    card.href = '#' + note.id;
+    card.setAttribute('aria-haspopup', 'dialog');
+
+    if (note.equationTeX) {
+      var figure = el('span', 'note-card-figure');
+      figure.setAttribute('aria-hidden', 'true');
+      figure.textContent = note.equationTeX;
+      card.appendChild(figure);
+    }
+
+    var text = el('span', 'note-card-text');
+    if (note.topics) text.appendChild(el('span', 'note-card-topics', note.topics));
+    text.appendChild(el('span', 'note-card-title', note.title));
+    if (note.leadHTML) {
+      var excerpt = el('span', 'note-card-excerpt');
+      excerpt.innerHTML = note.leadHTML;
+      text.appendChild(excerpt);
+    }
+    var foot = el('span', 'note-card-foot');
+    foot.appendChild(el('span', 'note-card-time', note.time));
+    var more = el('span', 'note-card-more', 'Read');
+    more.setAttribute('aria-hidden', 'true');
+    foot.appendChild(more);
+    text.appendChild(foot);
+    card.appendChild(text);
+
+    card.addEventListener('click', function (event) {
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button) return;
+      event.preventDefault();
+      open(note.id);
+      history.pushState({ note: note.id }, '', '#' + note.id);
+    });
+
+    item.appendChild(card);
+    note.card = card;
+    return item;
   }
 
   /* -----------------------------------------------------------
@@ -79,138 +131,176 @@
 
   function headingsOf(body) {
     var found = [];
-    var kids = body.children;
-    for (var i = 0; i < kids.length; i++) {
-      var el = kids[i];
+    for (var i = 0; i < body.children.length; i++) {
+      var node = body.children[i];
       var sub = false;
-      if (el.classList.contains('blog-section-title')) {
+      if (node.classList.contains('blog-section-title')) {
         sub = false;
-      } else if (el.classList.contains('blog-subsection-title')) {
+      } else if (node.classList.contains('blog-subsection-title')) {
         sub = true;
       } else if (
-        el.tagName === 'P' && el.children.length === 1 &&
-        el.firstElementChild.tagName === 'STRONG' &&
-        el.textContent.trim() === el.firstElementChild.textContent.trim()
+        node.tagName === 'P' && node.children.length === 1 &&
+        node.firstElementChild.tagName === 'STRONG' &&
+        node.textContent.trim() === node.firstElementChild.textContent.trim()
       ) {
         /* A paragraph that is one bold line is a heading in all but
            markup. "1.2 ..." sits under "1. ...". */
-        sub = /^\d+\.\d+/.test(el.textContent.trim());
-        el.classList.add('note-heading');
-        if (sub) el.classList.add('note-heading--sub');
-        el.setAttribute('role', 'heading');
-        el.setAttribute('aria-level', sub ? '4' : '3');
+        sub = /^\d+\.\d+/.test(node.textContent.trim());
+        node.classList.add('note-heading');
+        if (sub) node.classList.add('note-heading--sub');
+        node.setAttribute('role', 'heading');
+        node.setAttribute('aria-level', sub ? '4' : '3');
       } else {
         continue;
       }
-      found.push({ el: el, sub: sub });
+      found.push({ node: node, sub: sub });
     }
     return found;
   }
 
-  function buildContents(card, body) {
+  function buildContents(note, body) {
     var headings = headingsOf(body);
-    if (headings.length < 3) return;
+    if (headings.length < 3) return null;
 
-    var nav = document.createElement('nav');
-    nav.className = 'note-contents';
-    nav.setAttribute('aria-label', 'Contents of ' + titleOf(card));
+    var nav = el('nav', 'note-contents');
+    nav.setAttribute('aria-label', 'Contents of ' + note.title);
+    nav.appendChild(el('p', 'note-contents-title', 'In this note'));
 
-    var label = document.createElement('p');
-    label.className = 'note-contents-title';
-    label.textContent = 'In this note';
-    nav.appendChild(label);
-
-    var list = document.createElement('ol');
-    headings.forEach(function (h, index) {
-      h.el.id = card.id + '-s' + (index + 1);
-      h.el.classList.add('note-anchor');
-      var item = document.createElement('li');
-      if (h.sub) item.className = 'is-sub';
-      var link = document.createElement('a');
-      link.href = '#' + h.el.id;
-      link.textContent = h.el.textContent.trim().replace(/\.$/, '');
+    var list = el('ol');
+    headings.forEach(function (heading, index) {
+      heading.node.id = note.id + '-s' + (index + 1);
+      var item = el('li', heading.sub ? 'is-sub' : '');
+      var link = el('a', '', heading.node.textContent.trim().replace(/\.$/, ''));
+      link.href = '#' + heading.node.id;
+      link.addEventListener('click', function (event) {
+        event.preventDefault();
+        reveal(note, heading.node, reduceMotion.matches ? 'instant' : 'smooth');
+        history.replaceState(history.state, '', '#' + heading.node.id);
+      });
       item.appendChild(link);
       list.appendChild(item);
     });
     nav.appendChild(list);
-    body.insertBefore(nav, body.firstChild);
+    return nav;
   }
 
   /* -----------------------------------------------------------
-     The end of a note: copy its address, or close it
+     The window
      ----------------------------------------------------------- */
-
-  function tool(text) {
-    var button = document.createElement('button');
-    button.type = 'button';
-    button.className = 'note-tool';
-    button.textContent = text;
-    return button;
-  }
 
   function copyText(text) {
     if (navigator.clipboard && navigator.clipboard.writeText) {
       return navigator.clipboard.writeText(text);
     }
-    return new Promise(function (resolve, reject) {
-      var field = document.createElement('textarea');
-      field.value = text;
-      field.setAttribute('readonly', '');
-      field.style.position = 'fixed';
-      field.style.opacity = '0';
-      document.body.appendChild(field);
-      field.select();
-      var ok = false;
-      try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
-      document.body.removeChild(field);
-      if (ok) resolve(); else reject(new Error('copy failed'));
-    });
+    return Promise.reject(new Error('no clipboard'));
   }
 
-  function buildEnd(card, body) {
-    var end = document.createElement('div');
-    end.className = 'note-end';
+  function buildWindow(note) {
+    var dialog = el('dialog', 'note-window');
+    dialog.id = note.id;
+    dialog.setAttribute('aria-labelledby', note.id + '-title');
 
-    var copy = tool('Copy link to this note');
-    var status = document.createElement('span');
-    status.className = 'note-status';
+    var bar = el('div', 'note-window-bar');
+    bar.appendChild(el('span', 'note-window-where', 'Thinking in Measures'));
+    var close = el('button', 'note-window-close');
+    close.type = 'button';
+    close.setAttribute('aria-label', 'Close note');
+    close.innerHTML = '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
+    close.addEventListener('click', requestClose);
+    bar.appendChild(close);
+    var progress = el('span', 'note-window-progress');
+    progress.setAttribute('aria-hidden', 'true');
+    bar.appendChild(progress);
+
+    var scroller = el('div', 'note-window-scroll');
+    var article = el('article', 'note-article');
+
+    var head = el('header', 'note-article-head');
+    if (note.topics) head.appendChild(el('p', 'note-article-topics', note.topics));
+    var title = el('h2', 'note-article-title', note.title);
+    title.id = note.id + '-title';
+    head.appendChild(title);
+    head.appendChild(el('p', 'note-article-time', note.time));
+    article.appendChild(head);
+
+    /* The note itself, moved in whole. Only its subject line is left
+       out, because the header above already carries those words. */
+    var body = el('div', 'blog-body');
+    while (note.content.firstChild) {
+      var node = note.content.firstChild;
+      if (node === note.metaEl) note.content.removeChild(node);
+      else body.appendChild(node);
+    }
+    var contents = buildContents(note, body);
+    if (contents) body.insertBefore(contents, body.firstChild);
+    article.appendChild(body);
+
+    var end = el('footer', 'note-end');
+    var done = el('button', 'note-tool', 'Close note');
+    done.type = 'button';
+    done.addEventListener('click', requestClose);
+    var copy = el('button', 'note-tool', 'Copy link to this note');
+    copy.type = 'button';
+    var status = el('span', 'note-status');
     status.setAttribute('role', 'status');
     copy.addEventListener('click', function () {
-      var url = location.origin + location.pathname + '#' + card.id;
-      copyText(url).then(function () {
-        copy.dataset.state = 'done';
-        copy.textContent = 'Link copied';
-        status.textContent = 'Link copied';
-      }, function () {
-        /* No clipboard: put the address in the bar to be copied by hand. */
-        setAddress(card.id);
-        copy.textContent = 'Link is in the address bar';
-        status.textContent = 'Link is in the address bar';
-      }).then(function () {
+      var url = location.origin + location.pathname + '#' + note.id;
+      var say = function (message, state) {
+        copy.textContent = message;
+        status.textContent = message;
+        if (state) copy.dataset.state = state;
         setTimeout(function () {
           delete copy.dataset.state;
           copy.textContent = 'Copy link to this note';
           status.textContent = '';
         }, 2400);
-      });
+      };
+      copyText(url).then(
+        function () { say('Link copied', 'done'); },
+        function () { say('Link is in the address bar'); }
+      );
     });
-
-    var close = tool('Close note');
-    close.addEventListener('click', function () { closeFromInside(card); });
-
-    end.appendChild(close);
+    end.appendChild(done);
     end.appendChild(copy);
     end.appendChild(status);
-    body.appendChild(end);
+    article.appendChild(end);
+
+    scroller.appendChild(article);
+    dialog.appendChild(bar);
+    dialog.appendChild(scroller);
+
+    /* Escape and a press outside both ask to close; neither is allowed
+       to skip the way out. */
+    dialog.addEventListener('cancel', function (event) {
+      event.preventDefault();
+      requestClose();
+    });
+    dialog.addEventListener('click', function (event) {
+      if (event.target === dialog) requestClose();
+    });
+
+    var ticking = false;
+    scroller.addEventListener('scroll', function () {
+      if (ticking) return;
+      ticking = true;
+      requestAnimationFrame(function () {
+        ticking = false;
+        var span = scroller.scrollHeight - scroller.clientHeight;
+        var done = span > 0 ? scroller.scrollTop / span : 0;
+        dialog.style.setProperty('--progress', Math.max(0, Math.min(1, done)).toFixed(4));
+        dialog.classList.toggle('is-scrolled', scroller.scrollTop > 8);
+      });
+    }, { passive: true });
+
+    note.dialog = dialog;
+    note.scroller = scroller;
+    return dialog;
   }
 
-  /* -----------------------------------------------------------
-     Equations wider than the column scroll in place. Make that
-     reachable from the keyboard as well as by touch.
-     ----------------------------------------------------------- */
-
-  function markScrollable() {
-    var boxes = document.querySelectorAll('.blog-equation:not(.theorem), .theorem-eq');
+  /* Equations wider than the column scroll in place. Make that
+     reachable from the keyboard as well as by touch. */
+  function markScrollable(root) {
+    var boxes = root.querySelectorAll('.blog-equation:not(.theorem), .theorem-eq');
     for (var i = 0; i < boxes.length; i++) {
       var box = boxes[i];
       var wide = box.scrollWidth > box.clientWidth + 1;
@@ -228,143 +318,173 @@
   }
 
   /* -----------------------------------------------------------
-     Progress through whichever open note is under the index
+     Opening and closing
      ----------------------------------------------------------- */
 
-  function buildProgress() {
-    var index = document.querySelector('nav.index');
-    if (!index) return;
-    progress = document.createElement('div');
-    progress.className = 'reading-progress';
-    progress.setAttribute('aria-hidden', 'true');
-    var bar = document.createElement('span');
-    bar.className = 'reading-progress-bar';
-    progress.appendChild(bar);
-    index.appendChild(progress);
+  /* Bring a section to just below the floating bar. Only the note's
+     own scroller moves; the page behind it stays where it is. */
+  function reveal(note, target, behavior) {
+    var scroller = note.scroller;
+    var offset = target.getBoundingClientRect().top - scroller.getBoundingClientRect().top;
+    scroller.scrollTo({ top: Math.max(0, scroller.scrollTop + offset - 80), behavior: behavior });
   }
 
-  function update() {
-    ticking = false;
-    if (!progress) return;
-    var line = window.innerHeight * 0.3;
-    var open = container.querySelectorAll('.blog-card.expanded');
-    var active = false;
-    for (var i = 0; i < open.length; i++) {
-      var rect = open[i].getBoundingClientRect();
-      if (rect.top <= line && rect.bottom > line) {
-        var span = rect.height - (window.innerHeight - line);
-        var done = span > 0 ? (line - rect.top) / span : 1;
-        progress.style.setProperty('--progress', Math.max(0, Math.min(1, done)).toFixed(4));
-        active = true;
-        break;
+  /* The window grows out of the card that was pressed. */
+  function anchor(note) {
+    var dialog = note.dialog;
+    var card = note.card.getBoundingClientRect();
+    var left = (window.innerWidth - dialog.offsetWidth) / 2;
+    var top = (window.innerHeight - dialog.offsetHeight) / 2;
+    var x = Math.max(0, Math.min(dialog.offsetWidth, card.left + card.width / 2 - left));
+    var y = Math.max(0, Math.min(dialog.offsetHeight, card.top + card.height / 2 - top));
+    dialog.style.transformOrigin = x.toFixed(1) + 'px ' + y.toFixed(1) + 'px';
+  }
+
+  function settle(note) {
+    clearTimeout(closeTimer);
+    closeTimer = 0;
+    note.dialog.classList.remove('is-open');
+    if (note.dialog.open) note.dialog.close();
+    if (current === note) current = null;
+  }
+
+  function open(id, section) {
+    var note = notes[id];
+    if (!note) return;
+    if (current && current !== note) settle(current);
+
+    /* Reopening a window that is on its way out reverses it from
+       where it is; nothing restarts. */
+    clearTimeout(closeTimer);
+    closeTimer = 0;
+
+    var fresh = !note.dialog.open;
+    if (fresh) {
+      note.dialog.showModal();
+      note.scroller.scrollTop = 0;
+      note.dialog.style.setProperty('--progress', '0');
+      note.dialog.classList.remove('is-scrolled');
+      anchor(note);
+      markScrollable(note.dialog);
+      /* Read a layout value so the closed state is committed before
+         the open one is set, and the transition has a start. */
+      void note.dialog.offsetWidth;
+    }
+    note.dialog.classList.add('is-open');
+    current = note;
+
+    if (section) {
+      var target = document.getElementById(section);
+      if (target && note.dialog.contains(target)) {
+        /* A window shown for the first time may still be loading the
+           italic and mathematical fonts it uses, which moves every
+           offset. Land now, and again once the type has settled. */
+        var land = function () { if (current === note) reveal(note, target, 'instant'); };
+        land();
+        if (document.fonts && document.fonts.ready) document.fonts.ready.then(land);
+        setTimeout(land, 400);
+        setTimeout(land, 1200);
       }
     }
-    progress.classList.toggle('is-active', active);
   }
 
-  function schedule() {
-    if (ticking) return;
-    ticking = true;
-    requestAnimationFrame(update);
+  function close(note) {
+    if (!note || !note.dialog.open) return;
+    anchor(note);
+    note.dialog.classList.remove('is-open');
+    clearTimeout(closeTimer);
+    closeTimer = setTimeout(function () { settle(note); }, reduceMotion.matches ? 160 : CLOSE_MS);
   }
 
-  /* -----------------------------------------------------------
-     Addresses: #note opens that note; #note-s3 opens it at a section
-     ----------------------------------------------------------- */
-
-  function follow(hash, instant) {
-    if (!hash || hash.length < 2) return false;
-    var target;
-    try { target = document.getElementById(decodeURIComponent(hash.slice(1))); } catch (e) { return false; }
-    if (!target) return false;
-    var card = target.closest('.blog-card');
-    if (!card || !container.contains(card)) return false;
-
-    var wasOpen = card.classList.contains('expanded');
-    setOpen(card, true);
-    var go = function (behavior) {
-      target.scrollIntoView({ block: 'start', behavior: behavior });
-      schedule();
-    };
-    if (wasOpen) {
-      go(instant || reduceMotion.matches ? 'instant' : 'smooth');
+  /* Closing goes through the address: if this page put the note
+     there, Back takes it away again and the note follows. */
+  function requestClose() {
+    if (!current) return;
+    if (history.state && history.state.note) {
+      history.back();
     } else {
-      /* A note that is still unfolding has no settled offsets yet:
-         go once it has opened, and once more after the board has been
-         re-measured against it. */
-      setTimeout(function () { go('instant'); }, 540);
-      setTimeout(function () { go('instant'); }, 900);
+      close(current);
+      history.replaceState(null, '', location.pathname + location.search);
     }
-    return true;
+  }
+
+  function follow() {
+    var hash = '';
+    try { hash = decodeURIComponent(location.hash.slice(1)); } catch (e) { hash = ''; }
+    var id = '';
+    for (var i = 0; i < order.length; i++) {
+      if (hash === order[i] || hash.indexOf(order[i] + '-s') === 0) { id = order[i]; break; }
+    }
+    if (id) open(id, hash !== id ? hash : '');
+    else if (current) close(current);
   }
 
   /* -----------------------------------------------------------
      Boot
      ----------------------------------------------------------- */
 
-  function prepare() {
-    cards().forEach(function (card) {
-      if (card.dataset.readingReady || !card.id) return;
-      var body = card.querySelector('.blog-body') || card.querySelector('.blog-content');
-      if (!body) return;
-      card.dataset.readingReady = 'true';
-      buildContents(card, body);
-      buildEnd(card, body);
+  function build(paths, parts) {
+    var grid = el('ul', 'note-grid');
+    var windows = document.createDocumentFragment();
+    parts.forEach(function (html, index) {
+      var note = read(html, paths[index]);
+      if (!note) return;
+      notes[note.id] = note;
+      order.push(note.id);
+      grid.appendChild(buildCard(note));
+      windows.appendChild(buildWindow(note));
     });
+    if (!order.length) throw new Error('No notes could be read.');
+    container.textContent = '';
+    container.appendChild(grid);
+    document.body.appendChild(windows);
   }
 
-  container.addEventListener('click', function (event) {
-    var link = event.target.closest('.note-contents a');
-    if (link) {
-      event.preventDefault();
-      var hash = link.getAttribute('href');
-      setAddress(hash.slice(1));
-      follow(hash, false);
-      return;
-    }
+  function load() {
+    return fetch('tim-posts/posts.json')
+      .then(function (response) {
+        if (!response.ok) throw new Error('The note index could not be loaded.');
+        return response.json();
+      })
+      .then(function (paths) {
+        return Promise.all(paths.map(function (path) {
+          return fetch(path).then(function (response) {
+            if (!response.ok) throw new Error('A note could not be loaded: ' + path);
+            return response.text();
+          });
+        })).then(function (parts) { build(paths, parts); });
+      })
+      .catch(function (error) {
+        var message = el('p', 'reading-error', 'The notes could not be opened here. The original files are available below.');
+        container.insertBefore(message, container.firstChild);
+        console.error('Failed to load Thinking in Measures posts:', error);
+      });
+  }
 
-    var button = event.target.closest('.blog-toggle-btn');
-    if (!button) return;
-    /* The inline handler has already toggled the note. */
-    var card = button.closest('.blog-card');
-    if (!card || !card.id) return;
-    if (card.classList.contains('expanded')) {
-      setAddress(card.id);
-    } else if (location.hash.indexOf('#' + card.id) === 0) {
-      setAddress('');
-    }
-    setTimeout(function () { markScrollable(); schedule(); }, 600);
+  window.addEventListener('popstate', follow);
+  window.addEventListener('resize', function () {
+    if (current) markScrollable(current.dialog);
   });
 
-  window.addEventListener('hashchange', function () { follow(location.hash, false); });
-  window.addEventListener('scroll', schedule, { passive: true });
-  window.addEventListener('resize', function () { markScrollable(); schedule(); });
-
-  buildProgress();
-
-  Promise.resolve(window.__timPostsReady).then(function () {
-    /* chalkboard.js wraps each note body on its refresh; build after it. */
+  load().then(function () {
+    ready();
     if (window.__chalkRefresh) window.__chalkRefresh();
-    prepare();
-    sync();
-    var wait = window.__timMathReady || new Promise(function (resolve) {
-      var tries = 0;
-      (function poll() {
-        if (window.__timMathReady || ++tries > 80) resolve(window.__timMathReady);
-        else setTimeout(poll, 100);
-      })();
-    });
-    /* Offsets only settle once the mathematics is typeset. If MathJax
-       never arrives, the address is still honoured. */
-    var settled = false;
+
+    /* An address is honoured once the mathematics is set, so a section
+       is where the link says it is. If MathJax never arrives, the note
+       still opens. */
+    var arrived = false;
     var arrive = function () {
-      if (settled) return;
-      settled = true;
-      markScrollable();
-      follow(location.hash, true);
-      schedule();
+      if (arrived) return;
+      arrived = true;
+      markScrollable(document);
+      follow();
     };
-    Promise.resolve(wait).then(arrive, arrive);
-    setTimeout(arrive, 9000);
+    var tries = 0;
+    (function wait() {
+      if (window.__timMathReady) Promise.resolve(window.__timMathReady).then(arrive, arrive);
+      else if (++tries > 60) arrive();
+      else setTimeout(wait, 100);
+    })();
   });
 })();
