@@ -65,8 +65,6 @@ body.reading.daylight .sheet-head { margin-bottom: 2rem; border-bottom-color: #d
 body.reading.daylight .sheet-title { color: #203c50; font-size: clamp(1.65rem, 2.6vw, 2.25rem); }
 body.reading.daylight .sheet > p { max-width: var(--reading-measure); color: var(--reading-ink); font-size: 1.02rem; line-height: 1.82; }
 body.reading.daylight .sheet p + p { margin-top: 1.35rem; }
-body.reading.daylight .thesis-line { max-width: 62ch !important; color: #254c75 !important; font-size: clamp(1.12rem, 1.6vw, 1.35rem) !important; line-height: 1.55 !important; font-weight: 560; letter-spacing: -0.02em; margin-bottom: 2rem; }
-body.reading.daylight .thesis-abstract-head { color: #536d7b; font-size: 0.76rem; letter-spacing: 0.11em; font-weight: 600; border-bottom: 0; padding-bottom: 0; margin: 0 0 0.75rem; }
 body.reading.daylight .blog-equation {
     max-width: 100%;
     padding: 0.75rem 0.75rem 0.75rem 1.25rem;
@@ -140,7 +138,6 @@ body.reading.daylight .colophon { max-width: 1160px; }
     body.reading.daylight .sheet-head { margin-bottom: 1.5rem; }
     body.reading.daylight .sheet > p,
     body.reading.daylight .blog-body p { font-size: 0.98rem; line-height: 1.8; }
-    body.reading.daylight .thesis-line { font-size: 1.12rem !important; }
     body.reading.daylight .blog-equation { padding: 0.75rem; margin: 1.5rem 0; font-size: 0.92rem; }
     body.reading.daylight .blog-equation--theorem { padding: 1rem 0.75rem; }
     body.reading.daylight .blog-toggle-btn { gap: 1rem; font-size: 1.13rem; }

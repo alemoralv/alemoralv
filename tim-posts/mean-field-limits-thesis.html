@@ -1,0 +1,222 @@
+        <section class="card blog-card">
+            <header class="blog-header">
+                <button class="blog-toggle-btn" type="button" onclick="toggleBlog(this)" aria-expanded="false">
+                    <span>Mean-Field Limits for Stochastic Hilbert-Space-Valued Particle Systems on Digraph Measures</span>
+                    <span class="blog-toggle-icon" aria-hidden="true">+</span>
+                </button>
+            </header>
+            <div class="blog-content">
+                <p class="blog-meta">12-minute read - Master's thesis, SPDEs, mean-field limits, digraph measures</p>
+                <p><a href="pdfs/MT_MoreraAlvarez.pdf" target="_blank" rel="noopener noreferrer">Master's Thesis (PDF, 70 pages)</a></p>
+
+                <p>
+                    This master thesis (TUM and EPFL, 2026) proves a mean-field limit for stochastic interacting particle systems
+                    whose states live in a separable Hilbert space and whose heterogeneous interactions are encoded by digraph measures.
+                    Each particle is itself a function: it evolves under the generator of a \(C_0\)-semigroup, a graph-weighted drift and
+                    graph-weighted noise. As the number of particles grows, the system is described by a label-dependent family of
+                    path-space laws, called the independent process.
+                </p>
+
+                <p>
+                    The main results are the well-posedness of this limit, the convergence of the particle system towards it, a Lipschitz
+                    regularity theorem in the label variable with examples showing that its hypotheses are sharp, and a weak
+                    Fokker&ndash;Planck equation for its time marginals. Two machine-learning models on large networks are shown to fit
+                    the framework: a diffusion kernel least-mean-squares scheme and a recurrent neural network with delay.
+                </p>
+
+                <div class="blog-equation">
+                    \[
+                    \widehat\mu^N=\frac1N\sum_{i=1}^N\delta_{u_i^N(\cdot)}
+                    \;\xrightarrow[N\to\infty]{\ \mathbb P\ }\;
+                    \bar\mu=\int_I\mu_\alpha\,d\alpha
+                    \quad\text{in }\mathcal P\bigl(C([0,T];H)\bigr).
+                    \]
+                </div>
+
+                <p><strong>Chapter 1 — Gaussian Measures and SPDEs on Hilbert Spaces.</strong></p>
+
+                <p>
+                    The first chapter collects the infinite-dimensional stochastic analysis the rest depends on, following Da Prato&ndash;Zabczyk
+                    and Hairer: Gaussian measures and their trace-class covariances, Cameron&ndash;Martin spaces, \(Q\)-Wiener and generalized
+                    (possibly cylindrical) Wiener processes, the stochastic integral with its Itô isometry, Itô formula and
+                    Burkholder&ndash;Davis&ndash;Gundy inequality, and stochastic convolutions against a \(C_0\)-semigroup \(S(t)=e^{tL}\).
+                    With these, the \(N\)-particle system
+                </p>
+
+                <div class="blog-equation">
+                    \[
+                    du_i(t)=Lu_i(t)\,dt+\frac1N\sum_{j=1}^N A^N_{ij}\,g\bigl(u_i(t),u_j(t)\bigr)\,dt
+                    +\frac1N\sum_{j=1}^N \widehat A^N_{ij}\,h\bigl(u_i(t),u_j(t)\bigr)\,dW_i^Q(t)
+                    \]
+                </div>
+
+                <p>
+                    is written in mild form and shown to be well-posed (Theorem 1.5.2) when \(g:H\times H\to H\) and
+                    \(h:H\times H\to L_2^{0,Q}\) are bounded and Lipschitz, the initial data are i.i.d. with finite second moment, and the
+                    adjacency matrices satisfy the graph condition
+                    \(\sup_{N}\sup_{i}\frac1N\sum_{j}(A^N_{ij})^2&lt;\infty\), and likewise for \(\widehat A^N\).
+                </p>
+
+                <p><strong>Chapter 2 — The Independent Process and the Mean-Field Theorem.</strong></p>
+
+                <p>
+                    Following Kuehn and Pulido, the interaction is passed to the limit through digraph measures: bounded measurable maps
+                    \(\eta:I=[0,1]\to\mathcal M_+(I)\), \(\alpha\mapsto\eta^\alpha\). Particle \(i\) receives the label \(i/N\), and an
+                    adjacency matrix becomes the DGM
+                    \(\eta^\alpha_{A^N}=\sum_i 1_{I_i^N}(\alpha)\,\frac1N\sum_j A^N_{ij}\,\delta_{j/N}\), compared with its limit in a uniform
+                    bounded-Lipschitz metric \(d_\infty\). Graphons are a special case. The limiting object is a family
+                    \(\mu=(\mu_\alpha)_{\alpha\in I}\) of laws on path space \(X_T=C([0,T];H)\), where each \(\mu_\alpha\) is the law of
+                </p>
+
+                <div class="blog-equation">
+                    \[
+                    \bar u_\alpha(t)=S(t)\bar u_{\alpha,0}+\int_0^t S(t-s)\,b^\alpha_\mu\bigl(s,\bar u_\alpha(s)\bigr)\,ds
+                    +\int_0^t S(t-s)\,\Sigma^\alpha_\mu\bigl(s,\bar u_\alpha(s)\bigr)\,dW^Q_\alpha(s),
+                    \qquad
+                    b^\alpha_\mu(t,x)=\int_I\!\int_H g(x,y)\,\mu_{\beta,t}(dy)\,\eta^\alpha(d\beta),
+                    \]
+                </div>
+
+                <p>
+                    with \(\Sigma^\alpha_\mu\) defined from \(h\) and \(\widehat\eta\) in the same way. Each label is driven by its own initial
+                    datum and noise; to make a continuum of these essentially pairwise independent and still jointly measurable, the
+                    thesis works on a rich Fubini extension of \(I\times\Omega\). Existence and uniqueness of the law-valued solution
+                    (Proposition 2.3.2) follow from a Banach fixed-point argument in the space of label-indexed law families with uniformly
+                    bounded second moments, metrized by \(\sup_\alpha W_{2,T}(\mu_\alpha,\nu_\alpha)\).
+                </p>
+
+                <p>
+                    The main hypotheses (H\(^*\)1)&ndash;(H\(^*\)8) add to the well-posedness conditions: bounded DGMs \(\eta,\widehat\eta\);
+                    the label-indexed initial data and noises above; an initial coupling
+                    \(\frac1N\sum_i\mathbb E\|u^N_{i,0}-\bar u_{i/N,0}\|_H^2\to0\); and Lipschitz regularity in the label,
+                    \(W_2(\bar\mu_{\alpha_1,0},\bar\mu_{\alpha_2,0})\le L_0|\alpha_1-\alpha_2|\) and
+                    \(d_{BL,I}(\eta^{\alpha_1},\eta^{\alpha_2})\le L_\eta|\alpha_1-\alpha_2|\), likewise for \(\widehat\eta\).
+                </p>
+
+                <div class="blog-equation blog-equation--theorem theorem">
+                    <p class="theorem-title">Theorem 2.2.9 (Mean-Field Limit on DGMs in Hilbert Space)</p>
+                    <p>
+                    Assume (H\(^*\)1)&ndash;(H\(^*\)8), and let \(d_\infty(\eta_{A^N},\eta)\to0\) and \(d_\infty(\eta_{\widehat A^N},\widehat\eta)\to0\).
+                    Then the empirical path measure \(\widehat\mu^N\) of the particle system converges weakly in probability to the
+                    averaged law \(\bar\mu=\int_I\mu_\alpha\,d\alpha\): for every bounded Lipschitz \(\Phi:X_T\to\mathbb R\),
+                    </p>
+                    <div class="theorem-eq">
+                    \[
+                    \int_{X_T}\Phi\,d\widehat\mu^N-\int_{X_T}\Phi\,d\bar\mu\;\xrightarrow{\ \mathbb P\ }\;0.
+                    \]
+                    </div>
+                </div>
+
+                <p>
+                    The proof runs through two propagation estimates. The first concerns the limit alone and is the result the thesis
+                    emphasises: Lipschitz regularity of the data in the label survives for all times.
+                </p>
+
+                <div class="blog-equation blog-equation--theorem theorem">
+                    <p class="theorem-title">Theorem 2.4.1 (Label Regularity)</p>
+                    <p>
+                    Assume (H\(^*\)1)&ndash;(H\(^*\)6) and (H\(^*\)8), and let \(\mu=(\mu_\alpha)_{\alpha\in I}\) be a law-valued solution of the
+                    independent process. Then there is a constant
+                    \(C_L=C_L(M,\omega,T,L_g,L_h,B_g,B_h,m_\eta,m_{\hat\eta},L_0,L_\eta,L_{\hat\eta})&lt;\infty\) such that for all \(t\in[0,T]\)
+                    </p>
+                    <div class="theorem-eq">
+                    \[
+                    W_{2,t}(\mu_{\alpha_1},\mu_{\alpha_2})\le C_L\,|\alpha_1-\alpha_2|,
+                    \qquad \alpha_1,\alpha_2\in I.
+                    \]
+                    </div>
+                </div>
+
+                <p>
+                    The proof is a Grönwall argument on the label modulus \(D_t=\sup_{\alpha_1\neq\alpha_2}W_{2,t}(\mu_{\alpha_1},\mu_{\alpha_2})/|\alpha_1-\alpha_2|\),
+                    carried out on the Picard iterates of the fixed-point map so that \(D_t\) is known to be finite. The second estimate
+                    (Proposition 2.5.1) couples particle \(i\) with \(\bar u_{i/N}\) through the same noise and shows
+                    \(\frac1N\sum_i\mathbb E\|u^N_i-\bar u_{i/N}\|_{*,T}^2\to0\); the label regularity is what controls the graph-approximation
+                    terms. The mean-field theorem follows, together with convergence of the time marginals in \(\mathcal P(H)\).
+                    Finally, the marginals \(\mu_{\alpha,t}\) solve a weak nonlinear Fokker&ndash;Planck equation (Theorem 2.7.3): for every
+                    cylindrical test function \(\phi(x)=\varphi(\langle x,\xi_1\rangle_H,\dots,\langle x,\xi_m\rangle_H)\) with
+                    \(\xi_k\in D(L^*)\) and \(\varphi\in C_b^2(\mathbb R^m)\),
+                </p>
+
+                <div class="blog-equation">
+                    \[
+                    \int_H\phi\,d\mu_{\alpha,t}=\int_H\phi\,d\mu_{\alpha,0}
+                    +\int_0^t\!\!\int_H\Bigl(\langle x,L^*D\phi(x)\rangle_H+\langle D\phi(x),b^\alpha_\mu(s,x)\rangle_H
+                    +\tfrac12\operatorname{Tr}\bigl[\Sigma^\alpha_\mu(s,x)\Sigma^\alpha_\mu(s,x)^*D^2\phi(x)\bigr]\Bigr)\,\mu_{\alpha,s}(dx)\,ds.
+                    \]
+                </div>
+
+                <p>
+                    A remark sketches the parabolic case: if \(L\) generates an analytic semigroup with \(0\in\rho(L)\), both systems gain
+                    regularity in the fractional domains \(H_\gamma=D((-L)^\gamma)\), \(\gamma&lt;\tfrac12\), and the fixed-point, coupling and
+                    label-regularity arguments carry over to the stronger path topologies \(C([\tau,T];H_\gamma)\), \(\tau&gt;0\).
+                </p>
+
+                <p><strong>Chapter 3 — Assumptions, Sharpness, and Other Approaches.</strong></p>
+
+                <p>
+                    The hypotheses are sorted into operator-analytic regularity (the semigroup), state-space regularity (bounded Lipschitz
+                    coefficients, moments) and label-space regularity (initial coupling, Lipschitz DGMs and initial laws). Four examples
+                    with the Dirichlet heat semigroup on \(L^2(0,1)\) show that each Lipschitz condition in the label is needed for
+                    Theorem 2.4.1: a non-Lipschitz initial law \(\bar\mu_{\alpha,0}=\delta_{\sqrt\alpha\,e_1}\) gives
+                    \(W_{2,T}(\mu_\alpha,\mu_0)\ge\sqrt\alpha\); a two-block DGM with a jump breaks it for both the drift and the noise
+                    graph; and a merely Hölder DGM \(\eta^\alpha=\alpha^\gamma\,d\beta\), \(\gamma\in(0,1)\), gives
+                </p>
+
+                <div class="blog-equation">
+                    \[
+                    \frac{W_{2,T}(\mu_\alpha,\mu_0)}{\alpha}=\frac{1-e^{-\pi^2T}}{\pi^2}\,\alpha^{\gamma-1}\longrightarrow\infty
+                    \qquad(\alpha\downarrow0).
+                    \]
+                </div>
+
+                <p>
+                    The chapter closes by comparing with the variational approach (Pardoux, Krylov&ndash;Rozovskii, Liu&ndash;Röckner), which
+                    reaches locally monotone equations such as stochastic Navier&ndash;Stokes but treats all-to-all interaction without a
+                    label; combining the two is left as a next step.
+                </p>
+
+                <p><strong>Chapter 4 — Diffusion Kernel Least Mean Squares on a Large Network.</strong></p>
+
+                <p>
+                    Each node carries a predictor in the RKHS \(H_\kappa\) of a Gaussian kernel on \([0,1]\), a feature \(\kappa(\alpha,\cdot)\)
+                    and a response \(y(\alpha)\) from a Lipschitz target field, so the state space is \(H=H_\kappa\oplus H_\kappa\oplus\mathbb R\).
+                    The dynamics are a noisy gradient flow of a loss with ridge regularization, a Huber data-fit term and a consensus term
+                    weighted by \(A^N_{ij}\); clipping the score and projecting onto balls makes the coefficients bounded and Lipschitz,
+                    and a normalized Gaussian interaction kernel gives a Lipschitz DGM. All of (H\(^*\)1)&ndash;(H\(^*\)8) are verified, so
+                    the network has a label-regular mean-field limit whose predictor solves
+                </p>
+
+                <div class="blog-equation">
+                    \[
+                    d\bar f_\alpha=-\lambda\bar f_\alpha\,dt+\theta\,\rho\bigl(y(\alpha)-\langle\Pi_M\bar f_\alpha,\kappa(\alpha,\cdot)\rangle_{H_\kappa}\bigr)\kappa(\alpha,\cdot)\,dt
+                    +\gamma\int_I\!\int_{H_\kappa}\Pi_R\bigl(\tilde f-\bar f_\alpha\bigr)\,\mu^f_{\zeta,t}(d\tilde f)\,\eta^\alpha(d\zeta)\,dt
+                    +\sigma\,\rho(\cdots)\,C\,dW^Q_\alpha.
+                    \]
+                </div>
+
+                <p>
+                    An Euler&ndash;Maruyama remark links this to the discrete algorithm: recursion \(\to\) continuous-time particle system
+                    as the step \(\Delta\downarrow0\), then \(\to\) mean-field limit as \(N\to\infty\).
+                </p>
+
+                <p><strong>Chapter 5 — Recurrent Neural Delay Dynamics on a Large Network.</strong></p>
+
+                <p>
+                    Here each particle is a hidden state \(x\in E\) together with its memory profile, so even a finite-dimensional hidden
+                    state has an infinite-dimensional phase space \(H_0=E\times L^2([-\tau,0];E)\). The delay-shift generator
+                    \(L_C(x,\phi)=(Cx,\partial_\theta\phi)\) on \(\{\phi\in W^{1,2}:\phi(0)=x\}\) generates a \(C_0\)-semigroup, and a bounded
+                    Lipschitz activation, present and delayed self-recurrence, a bias and a consensus interaction
+                    \(\Gamma(\sigma(\pi_0V)-\sigma(\pi_0U))\) satisfy the hypotheses. The well-posedness, mean-field and label-regularity
+                    results therefore all apply to the delayed recurrent network.
+                </p>
+
+                <p class="blog-impact">
+                    Impact: the thesis brings together two lines that are usually separate, heterogeneous graph-limit interactions and
+                    function-valued particles, and shows that the combination still has a well-posed, label-regular mean-field limit,
+                    with assumptions that are classified, sharp where it matters, and checkable in concrete learning models.
+                </p>
+
+                <p><a href="pdfs/MT_MoreraAlvarez.pdf" target="_blank" rel="noopener noreferrer">Read the full thesis (PDF)</a></p>
+            </div>
+        </section>

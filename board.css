@@ -1259,27 +1259,6 @@ ul.resource-list li a { font-size: var(--t-title); margin-right: var(--s-4); }
 
 .reading-sub { color: var(--chalk-body); }
 
-/* --- the thesis ---------------------------------------------- */
-
-.thesis-line {
-    font-size: var(--t-title);
-    font-weight: 600;
-    color: var(--chalk);
-    max-width: var(--measure);
-    margin-bottom: var(--s-5);
-}
-
-.thesis-abstract-head {
-    font-size: var(--t-label);
-    font-weight: 600;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    color: var(--chalk-ochre);
-    padding-bottom: var(--s-2);
-    margin-bottom: var(--s-4);
-    border-bottom: 1px solid var(--rule);
-}
-
 /* --- mathematics on the board -------------------------------- */
 
 /* A displayed equation is set off by space and a single chalk

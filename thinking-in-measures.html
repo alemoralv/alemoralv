@@ -128,7 +128,6 @@
             </div>
             <nav class="reading-jumps" aria-label="On this page">
                 <a href="#notes">Notes <span aria-hidden="true">↓</span></a>
-                <a href="#thesis">Master's Thesis <span aria-hidden="true">↓</span></a>
             </nav>
             </div>
             <figure class="reading-sketch">
@@ -155,58 +154,13 @@
                  preview opens the whole note in a window over the page. -->
             <div id="tim-posts-container" class="reading-notes">
                 <ul class="reading-fallback">
+                    <li><a href="tim-posts/mean-field-limits-thesis.html">Mean-Field Limits for Stochastic Hilbert-Space-Valued Particle Systems on Digraph Measures (Master's Thesis)</a></li>
                     <li><a href="tim-posts/fractagon-convergence-theorem.html">Fractagon Convergence Theorem</a></li>
                     <li><a href="tim-posts/fyodorov-bouchaud-formula.html">Fyodorov-Bouchaud Formula</a></li>
                     <li><a href="tim-posts/bounded-spectral-theorem.html">From Borel Functional Calculus to the Bounded Spectral Theorem</a></li>
                 </ul>
             </div>
 
-        </section>
-
-        <section id="thesis" class="sheet" data-sc-act="flow">
-
-            <header class="sheet-head">
-                <h2 class="sheet-title">Master's Thesis</h2>
-            </header>
-
-        <p class="thesis-line">
-        Master Thesis: Mean-Field Limits for Stochastic Interacting Particle Systems: Convergence and Regularity on Hilbert Spaces.
-        </p>
-        <h3 class="thesis-abstract-head">Abstract</h3>
-        <p>
-        This master thesis studies mean-field limits for stochastic interacting particle systems whose states take values in separable Hilbert spaces and whose heterogeneous interaction structure is encoded by digraph measures. Starting from Gaussian and Wiener measure theory on Hilbert spaces, stochastic integration, the Burkholder–Davis–Gundy inequality, and \(C_0\)-semigroup methods, we formulate the finite particle system in mild form and establish its well-posedness.
-        </p>
-        <p>
-        The main part of the thesis extends the digraph-measure approach to heterogeneous mean-field limits to the Hilbert-space setting. The limiting object is not a single exchangeable McKean–Vlasov law, but a label-dependent family of path-space laws \((\mu_\alpha)_{\alpha\in I}\), referred to as the independent process. We construct the corresponding independent process, prove existence and uniqueness of the law-valued solution, and show that the empirical path measure of the particle system converges weakly in probability to the averaged limiting law \(\bar\mu=\int_I \mu_\alpha\,d\alpha\). A central additional result is a quantitative label-regularity theorem: under Lipschitz assumptions on the initial laws and on the fibers of the digraph measures, this regularity propagates to the limiting family \(\alpha\mapsto\mu_\alpha\). We also derive a weak nonlinear Kolmogorov equation for the time marginals of the limiting process.
-        </p>
-        <p>
-        The thesis then analyses the assumptions behind this result. In particular, it discusses the continuity frontier of the theory by separating operator-analytic regularity, state-space regularity, and label-space regularity, and it gives explicit examples showing in what sense the Lipschitz assumptions are essential for the strong labelled conclusion. Finally, we study the case of analytic semigroups. In this parabolic setting, the independent process and the particle system gain additional spatial regularity in fractional-domain spaces \(H_\gamma\), and the mean-field convergence can be upgraded from \(C([0,T];H)\) to stronger path topologies \(C([\tau,T];H_\gamma)\), \(\tau>0\).
-        </p>
-        <p>
-        One of the main results is the Label Regularity Theorem, which states that the regularity of the initial conditions and that of the limit system's interactions propagate in time to yield a time-uniform Lipschitz estimate in the label variable:
-        </p>
-        <div class="blog-equation blog-equation--theorem theorem">
-            <p class="theorem-title">Theorem 2.4.1 (Label Regularity)</p>
-            <p>
-            Let \(\mu=(\mu_\alpha)_{\alpha\in I}\in\widetilde{\mathcal N}_{\infty}\) be a law-valued solution of the independent process.
-            Then, there exists a constant
-            </p>
-            <div class="theorem-eq">
-            \[
-            C_L=C_L(M,\omega,T,L_g,L_h,B_g,B_h,m_\eta,m_{\hat\eta},L_0,L_\eta,L_{\hat\eta})<\infty
-            \]
-            </div>
-            <p>such that for all \(t\in[0,T]\)</p>
-            <div class="theorem-eq">
-            \[
-            W_{2,t}(\mu_{\alpha_1},\mu_{\alpha_2})\le C_L|\alpha_1-\alpha_2|,
-            \qquad \alpha_1,\alpha_2\in I.
-            \]
-            </div>
-            <p>
-            In particular, \(W_{2,T}(\mu_{\alpha_1},\mu_{\alpha_2})\le C_L|\alpha_1-\alpha_2|\) for all \(\alpha_1,\alpha_2\in I\).
-            </p>
-        </div>
         </section>
 
     </main>
