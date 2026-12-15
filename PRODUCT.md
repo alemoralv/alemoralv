@@ -4,6 +4,8 @@
 
 > **Homepage presentation update, 2026-09-07.** The current page uses `board.css` plus a homepage-only `daylight.css`/`daylight.js` layer, an unchanged Scroll Craft engine, and optimized KIE-generated decorative backgrounds. Existing copy and link targets remain fixed. The latest user request supersedes the historical dark visual direction below. The site remains static with no build step; optional browser/asset tools are isolated in `scrollcraft/builds/daylight`.
 
+> **Reading instruments, 2026-12-15.** `thinking-in-measures.html` now also loads `reading-tools.css` and `reading.js`. Each note takes its file name as its address (`thinking-in-measures.html#fyodorov-bouchaud-formula`), and gains a generated table of contents, a close and copy-link row at its end, a progress line under the index, scroll cues on wide equations, and a print form. The Label Regularity theorem is set as wrapping text with two displayed lines instead of one `aligned` block. No note file was edited and no wording changed, apart from two LaTeX `--` that are now en dashes. `404.html` is new and self-contained. Still static, still no build step.
+
 <!-- impeccable:product-schema 1 -->
 
 ## Platform
