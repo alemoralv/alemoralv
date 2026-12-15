@@ -1,0 +1,96 @@
+/* ==============================================================
+   window.css — the window a card opens into, shared by both pages
+
+   A note on Thinking in Measures and a project on the homepage open
+   the same way: a <dialog> that grows from the pressed card and
+   closes back to it; on a phone, a sheet from the bottom edge.
+   ============================================================== */
+
+html:has(dialog.note-window[open]) { overflow: hidden; }
+
+/* --- the window a note opens in ------------------------------- */
+
+/* Open and closed are two states of one transition, so a window
+   that is closing can be reopened from wherever it has got to. The
+   curve is a critically damped settle: quick away, no overshoot.
+   Leaving is shorter than arriving. */
+dialog.note-window {
+    position: fixed; inset: 0; margin: auto;
+    width: min(56rem, calc(100vw - 3rem)); height: calc(100dvh - 3rem);
+    max-width: none; max-height: none; padding: 0; overflow: hidden;
+    border: 0; border-radius: 18px; background: #fffefa; color: #243e50;
+    box-shadow: 0 0 0 1px rgba(32, 60, 80, 0.08), 0 32px 80px -24px rgba(18, 38, 56, 0.5);
+    opacity: 0; transform: translateY(12px) scale(0.955);
+    transition: transform 300ms cubic-bezier(0.32, 0.72, 0, 1), opacity 180ms ease;
+}
+dialog.note-window[open] { display: flex; flex-direction: column; }
+dialog.note-window.is-open { opacity: 1; transform: none; transition: transform 480ms cubic-bezier(0.32, 0.72, 0, 1), opacity 220ms ease; }
+dialog.note-window:focus { outline: none; }
+dialog.note-window::backdrop {
+    background: rgba(22, 38, 50, 0.36);
+    -webkit-backdrop-filter: blur(7px) saturate(120%); backdrop-filter: blur(7px) saturate(120%);
+    opacity: 0; transition: opacity 260ms ease;
+}
+dialog.note-window.is-open::backdrop { opacity: 1; transition-duration: 380ms; }
+
+/* The bar floats over the note, which scrolls beneath it. */
+.note-window-bar {
+    position: absolute; top: 0; left: 0; right: 0; z-index: 2;
+    display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+    height: 3.5rem; padding: 0 0.75rem 0 1.5rem;
+    background: rgba(255, 254, 250, 0.78);
+    -webkit-backdrop-filter: blur(18px) saturate(160%); backdrop-filter: blur(18px) saturate(160%);
+    border-bottom: 1px solid transparent; transition: border-color 200ms ease;
+}
+dialog.note-window.is-scrolled .note-window-bar { border-bottom-color: rgba(37, 70, 80, 0.14); }
+.note-window-where { font-family: var(--ui); font-size: 0.78rem; font-weight: 600; letter-spacing: 0.02em; color: #536d7b; }
+.note-window-close {
+    display: grid; place-items: center; width: 2.75rem; height: 2.75rem; padding: 0;
+    border: 0; border-radius: 50%; background: transparent; color: #36566a; cursor: pointer;
+    transition: background-color 160ms ease, transform 120ms ease;
+}
+.note-window-close:hover { background: rgba(37, 70, 80, 0.09); }
+.note-window-close:active { transform: scale(0.92); }
+.note-window-close:focus-visible { outline-offset: -4px; }
+.note-window-progress { position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; background: #285ec7; transform-origin: 0 50%; transform: scaleX(var(--progress, 0)); }
+
+.note-window-scroll { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; scroll-padding-top: 4.5rem; scrollbar-color: #b8c8d3 transparent; }
+.note-article { width: min(100%, 46rem); margin: 0 auto; padding: 5.5rem 2rem 3.5rem; }
+.note-article-head { margin-bottom: 2.25rem; padding-bottom: 1.75rem; border-bottom: 1px solid #d5e0e5; }
+body.daylight .note-article-title { margin: 0.6rem 0 0.75rem; font-family: var(--serif); font-size: clamp(1.6rem, 3.4vw, 2.2rem); font-weight: 580; line-height: 1.1; letter-spacing: -0.02em; color: #203c50; text-wrap: balance; }
+body.daylight .note-article-time { margin: 0; font-family: var(--ui); font-size: 0.85rem; color: #536d7b; }
+body.daylight .note-article .blog-body { overflow: visible; }
+body.daylight .note-article .blog-body > * { max-width: none; }
+body.daylight .note-article .blog-body > :last-child { padding-bottom: 0; }
+body.daylight .note-article .note-contents { max-width: none; }
+
+@media (max-width: 700px) {
+    /* On a phone the window is a sheet that rises from the bottom
+       edge and goes back down the same way. */
+    dialog.note-window {
+        inset: auto 0 0 0; margin: 0; width: 100vw; height: calc(100dvh - 1.75rem);
+        border-radius: 18px 18px 0 0; opacity: 1; transform: translateY(100%);
+        transition: transform 320ms cubic-bezier(0.32, 0.72, 0, 1);
+    }
+    dialog.note-window.is-open { transform: none; transition: transform 520ms cubic-bezier(0.32, 0.72, 0, 1); }
+    .note-window-bar { padding-left: 1.15rem; padding-right: 0.4rem; }
+    .note-article { padding: 4.75rem 1.15rem 2.5rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    /* No travel: the window and the dimming simply fade. */
+    dialog.note-window,
+    dialog.note-window.is-open { transform: none; transition: opacity 160ms ease; }
+    dialog.note-window { opacity: 0; }
+    dialog.note-window.is-open { opacity: 1; }
+    body.daylight .note-card,
+    body.daylight .note-card-more::after,
+    body.daylight .note-tool { transition: none; }
+    body.daylight .note-card:hover,
+    body.daylight .note-card:active { transform: none; }
+}
+@media (prefers-reduced-transparency: reduce) {
+    .note-window-bar { background: #fffefa; -webkit-backdrop-filter: none; backdrop-filter: none; }
+    dialog.note-window::backdrop { -webkit-backdrop-filter: none; backdrop-filter: none; background: rgba(22, 38, 50, 0.6); }
+}
+

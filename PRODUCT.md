@@ -11,6 +11,8 @@
 > - **Thinking in Measures.** Notes come first, as previews three across (`reading.js` builds them from the fragments in `tim-posts/`: subject, title, first paragraph, first equation). A preview opens the whole note in a `<dialog>` window that grows from the card and closes back to it; on a phone it is a sheet from the bottom edge. Each note keeps its file name as its address (`thinking-in-measures.html#fyodorov-bouchaud-formula`, sections `#…-s3`), Back closes it, and the window has a contents list, a progress line, copy-link and close. Motion follows the apple-design skill from `emilkowalski/skills`: feedback on press, one reversible transition for open and close, symmetric paths, reduced-motion and reduced-transparency forms.
 > - No note file was edited. The Label Regularity theorem is set as wrapping text with two displayed lines. `404.html` is self-contained. Still static, no build step.
 
+> **Density and project windows, 2026-12-15 (requested by the user).** The homepage is shorter and set a size smaller. About Me runs the full width (lead sentence, then two columns). Projects are cards, four across, built by `projects.js` from the existing list; a card opens a window (`window.css`, shared with the blog) that shows the PDF with a tab per document, and says so when a document is not published yet. Lecture notes sit in one compact row and the three degrees stand side by side. Removed at the user's request: every count marker in a section head ("11 entries · 18 documents", "8 lecture sets", and the rest) and the "Pause background" button. The user asked for changes to go straight to production, so work is pushed to `main`.
+
 <!-- impeccable:product-schema 1 -->
 
 ## Platform

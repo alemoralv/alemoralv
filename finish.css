@@ -129,3 +129,114 @@ body.mosaic-page .mosaic-pause { margin-top: 0; }
 @media print {
     body.daylight .sheet::after { display: none !important; }
 }
+
+/* ==============================================================
+   Density. The page was long because every block ran one under
+   another at reading size. Type comes down a step, the space between
+   sections closes, and anything that is a list sits side by side.
+   ============================================================== */
+
+body.daylight { --t-body: 1rem; line-height: 1.6; }
+body.daylight .masthead-inner { padding-top: clamp(2.25rem, 4vw, 3.75rem); }
+body.daylight .masthead-name,
+body.daylight .masthead-title { font-size: clamp(2.6rem, 4.6vw, 4rem); margin-bottom: 1.2rem; }
+body.reading.daylight .masthead--reading .masthead-name { font-size: clamp(2.6rem, 4.4vw, 3.9rem); margin-bottom: 1.3rem; }
+body.reading.daylight .masthead--reading { padding-bottom: clamp(2rem, 4vw, 3.5rem); }
+body.reading.daylight .masthead--reading .masthead-inner { padding-top: clamp(2.25rem, 4vw, 3.75rem); }
+body.daylight .masthead-bio { font-size: 1rem; line-height: 1.62; margin-bottom: 1.35rem; }
+body.daylight .wires a { min-height: 40px; padding: 0.45rem 0; }
+body.daylight .work { gap: clamp(2.75rem, 4.5vw, 4rem); }
+body.reading.daylight .work { gap: clamp(2.75rem, 4.5vw, 4rem); }
+body.daylight .sheet-head { padding-bottom: 0.85rem; margin-bottom: 1.35rem; }
+body.daylight .sheet-title,
+body.reading.daylight .sheet-title { font-size: clamp(1.4rem, 2vw, 1.75rem); }
+body.daylight .sheet > p { font-size: 1rem; margin-bottom: 1rem; }
+body.daylight .colophon { margin-top: clamp(2.5rem, 5vw, 4rem); padding-top: 1.25rem; padding-bottom: 2rem; }
+
+/* About: the opening sentence runs the full width, and the rest is
+   set in two columns beneath it, edge to edge. */
+body.daylight .about-text-wrapper { max-width: none; }
+body.daylight #about .about-text-wrapper { column-count: 2; column-gap: clamp(2rem, 4vw, 3.5rem); }
+body.daylight #about .about-text-wrapper p { font-size: 1rem; line-height: 1.65; margin: 0 0 0.9rem; break-inside: avoid; }
+body.daylight #about .about-text-wrapper p + p { margin-top: 0; }
+body.daylight #about .about-text-wrapper p:first-child { column-span: all; max-width: none; margin-bottom: 1.1rem; font-size: clamp(1.12rem, 1.5vw, 1.28rem); line-height: 1.5; }
+
+/* Projects: cards, four across. */
+body.daylight ul.project-list[hidden] { display: none !important; }
+body.daylight .project-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.9rem; }
+body.daylight .project-grid-item { display: flex; margin: 0; padding: 0; border: 0; }
+body.daylight .project-grid-item::before { display: none; }
+body.daylight .project-card {
+    display: flex; flex-direction: column; justify-content: space-between; gap: 1.1rem; width: 100%; min-height: 7.25rem;
+    padding: 1rem 1.1rem 0.9rem; background: #fffefa; color: inherit; text-decoration: none;
+    border: 1px solid #d9e3e6; border-radius: 12px;
+    box-shadow: 0 1px 2px rgba(34, 61, 79, 0.05), 0 8px 20px -14px rgba(34, 61, 79, 0.2);
+    transition: transform 240ms cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 240ms ease, border-color 240ms ease;
+    -webkit-tap-highlight-color: transparent;
+}
+body.daylight .project-card:active { transform: scale(0.98); transition-duration: 90ms; }
+body.daylight .project-card-title { font-size: 1.04rem; font-weight: 600; line-height: 1.28; letter-spacing: -0.005em; color: var(--chalk); text-wrap: balance; }
+body.daylight .project-card-foot { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; font-family: var(--ui); font-size: 0.74rem; color: var(--chalk-soft); }
+body.daylight .project-card-more::after { content: '→'; font-size: 0.95rem; color: var(--chalk-blue); display: inline-block; transition: transform 240ms cubic-bezier(0.2, 0.8, 0.2, 1); }
+@media (hover: hover) and (pointer: fine) {
+    body.daylight .project-card:hover { transform: translateY(-2px); border-color: #b9ccdf; box-shadow: 0 2px 4px rgba(34, 61, 79, 0.05), 0 18px 32px -18px rgba(34, 61, 79, 0.32); }
+    body.daylight .project-card:hover .project-card-more::after { transform: translateX(3px); }
+}
+
+/* The project window shows the document itself. */
+dialog.note-window.project-window { width: min(72rem, calc(100vw - 3rem)); }
+.project-window-body { display: flex; flex: 1; flex-direction: column; min-height: 0; padding: 3.5rem 0 0; }
+.project-window-head { padding: 0.75rem 1.5rem 1rem; }
+body.daylight .project-window-title { margin: 0 0 0.9rem; font-family: var(--serif); font-size: clamp(1.3rem, 2.4vw, 1.75rem); font-weight: 580; line-height: 1.18; letter-spacing: -0.014em; color: #203c50; text-wrap: balance; }
+.project-window-controls { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem; }
+.project-tabs { display: inline-flex; gap: 2px; padding: 3px; border-radius: 10px; background: rgba(37, 70, 80, 0.09); }
+body.daylight .project-tab { min-height: 34px; padding: 0.35rem 0.9rem; border: 0; border-radius: 8px; background: transparent; color: #36566a; font-family: var(--ui); font-size: 0.84rem; font-weight: 550; cursor: pointer; transition: background-color 160ms ease, color 160ms ease, box-shadow 160ms ease; }
+body.daylight .project-tab[aria-selected='true'] { background: #fff; color: #203c50; box-shadow: 0 1px 2px rgba(34, 61, 79, 0.18); }
+body.daylight .project-open { font-family: var(--ui); font-size: 0.84rem; font-weight: 550; }
+body.daylight .project-open[hidden] { display: none; }
+.project-stage { flex: 1; min-height: 0; display: flex; flex-direction: column; background: #eef2f3; border-top: 1px solid rgba(37, 70, 80, 0.14); }
+.project-frame { flex: 1; width: 100%; border: 0; background: #eef2f3; }
+.project-stage.is-missing { align-items: center; justify-content: center; padding: 2rem; text-align: center; }
+body.daylight .project-missing-title { margin: 0 0 0.4rem; font-size: 1.2rem; font-weight: 600; color: #203c50; }
+body.daylight .project-missing-text { margin: 0; max-width: 40ch; font-size: 0.95rem; color: #536d7b; }
+body.daylight .project-open-big { margin: auto; padding: 0.85rem 1.4rem; border-radius: 10px; background: #285ec7; color: #fff; font-family: var(--ui); font-weight: 600; text-decoration: none; }
+
+/* Lecture notes: one compact row of links instead of a tall list. */
+body.daylight ul.resource-list { column-count: 4; column-gap: 2rem; }
+body.daylight ul.resource-list li { padding-top: 0.2rem; padding-bottom: 0.2rem; padding-left: 1.4rem; break-inside: avoid; }
+body.daylight ul.resource-list li::before { top: 1.3rem; }
+body.daylight ul.resource-list li a { font-size: 0.98rem; min-height: 40px; }
+
+/* Academic background: the three degrees stand beside each other. */
+@media (min-width: 900px) {
+    body.daylight #academic-background { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 2.5rem; }
+    body.daylight #academic-background > .sheet-head,
+    body.daylight #academic-background > p { grid-column: 1 / -1; }
+    body.daylight #academic-background .academic-category { margin-bottom: 0; }
+    body.daylight #academic-background .academic-list-container { column-count: 1; }
+}
+body.daylight .academic-category h3 { padding-bottom: 0.55rem; margin-bottom: 0.8rem; }
+body.daylight .academic-list-container li { font-size: 0.9rem; line-height: 1.45; margin-bottom: 0.38rem; }
+body.daylight .module-btn { min-height: 46px; padding: 0.6rem 0; font-size: 0.96rem; }
+body.daylight .module-references li { font-size: 0.86rem; }
+
+@media (max-width: 1100px) {
+    body.daylight .project-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    body.daylight ul.resource-list { column-count: 3; }
+}
+@media (max-width: 760px) {
+    body.daylight #about .about-text-wrapper { column-count: 1; }
+    body.daylight #about .about-text-wrapper p { font-size: 1rem; }
+    body.daylight #about .about-text-wrapper p:first-child { font-size: 1.12rem; }
+    body.daylight .project-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.7rem; }
+    body.daylight .project-card { min-height: 6.5rem; padding: 0.85rem 0.9rem 0.8rem; }
+    body.daylight .project-card-title { font-size: 0.97rem; }
+    body.daylight ul.resource-list { column-count: 2; column-gap: 1rem; }
+    .project-window-head { padding: 0.5rem 1.15rem 0.9rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+    body.daylight .project-card,
+    body.daylight .project-card-more::after { transition: none; }
+    body.daylight .project-card:hover,
+    body.daylight .project-card:active { transform: none; }
+}
