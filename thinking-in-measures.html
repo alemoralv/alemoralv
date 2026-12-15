@@ -11,9 +11,22 @@
     <meta name="color-scheme" content="light">
     <link rel="icon" type="image/svg+xml" href="assets/daylight/favicon.svg">
 
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Alejandro Morera Alvarez">
+    <meta property="og:title" content="Thinking in Measures">
+    <meta property="og:description" content="Brief notes on papers and core insights from measure theory, random dynamics and mathematical physics.">
+    <meta property="og:url" content="https://alemoralv.com/thinking-in-measures.html">
+    <meta property="og:image" content="https://alemoralv.com/whiteboard.png">
+    <meta property="og:image:width" content="800">
+    <meta property="og:image:height" content="800">
+    <meta property="og:image:alt" content="Alejandro Morera Alvarez teaching mathematics at a whiteboard">
+    <meta name="twitter:card" content="summary">
+    <link rel="canonical" href="https://alemoralv.com/thinking-in-measures.html">
+
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900;1,62..125,100..900&family=Caveat:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,300..700;1,8..60,300..700&family=Caveat:wght@400;500;600&display=swap" rel="stylesheet">
 
     <link rel="stylesheet" href="assets/scrollcraft/scrollcraft.css">
     <link rel="stylesheet" href="board.css">
@@ -21,6 +34,8 @@
     <link rel="stylesheet" href="stochastic.css">
     <link rel="stylesheet" href="mosaic.css">
     <link rel="stylesheet" href="reading-daylight.css">
+    <link rel="stylesheet" href="reading-tools.css">
+    <link rel="stylesheet" href="finish.css">
 
     <script>
         /* Set before first paint so the armed entrance never flashes
@@ -111,8 +126,8 @@
                 </p>
             </div>
             <nav class="reading-jumps" aria-label="On this page">
-                <a href="#thesis">Master's Thesis <span aria-hidden="true">↗</span></a>
-                <a href="#notes">Notes <span aria-hidden="true">↗</span></a>
+                <a href="#notes">Notes <span aria-hidden="true">↓</span></a>
+                <a href="#thesis">Master's Thesis <span aria-hidden="true">↓</span></a>
             </nav>
             </div>
             <figure class="reading-sketch">
@@ -128,6 +143,26 @@
 
     <main id="reading" class="work">
 
+        <section id="notes" class="sheet" data-sc-act="flow">
+
+            <header class="sheet-head">
+                <h2 class="sheet-title">Notes</h2>
+                <span class="sheet-tally" aria-hidden="true">3 notes</span>
+            </header>
+
+            <noscript><p class="reading-fallback-note">Open the original note files below.</p></noscript>
+            <!-- reading.js replaces this list with one preview per note. Each
+                 preview opens the whole note in a window over the page. -->
+            <div id="tim-posts-container" class="reading-notes">
+                <ul class="reading-fallback">
+                    <li><a href="tim-posts/fractagon-convergence-theorem.html">Fractagon Convergence Theorem</a></li>
+                    <li><a href="tim-posts/fyodorov-bouchaud-formula.html">Fyodorov-Bouchaud Formula</a></li>
+                    <li><a href="tim-posts/bounded-spectral-theorem.html">From Borel Functional Calculus to the Bounded Spectral Theorem</a></li>
+                </ul>
+            </div>
+
+        </section>
+
         <section id="thesis" class="sheet" data-sc-act="flow">
 
             <header class="sheet-head">
@@ -140,10 +175,10 @@
         </p>
         <h3 class="thesis-abstract-head">Abstract</h3>
         <p>
-        This master thesis studies mean-field limits for stochastic interacting particle systems whose states take values in separable Hilbert spaces and whose heterogeneous interaction structure is encoded by digraph measures. Starting from Gaussian and Wiener measure theory on Hilbert spaces, stochastic integration, the Burkholder--Davis--Gundy inequality, and \(C_0\)-semigroup methods, we formulate the finite particle system in mild form and establish its well-posedness.
+        This master thesis studies mean-field limits for stochastic interacting particle systems whose states take values in separable Hilbert spaces and whose heterogeneous interaction structure is encoded by digraph measures. Starting from Gaussian and Wiener measure theory on Hilbert spaces, stochastic integration, the Burkholder–Davis–Gundy inequality, and \(C_0\)-semigroup methods, we formulate the finite particle system in mild form and establish its well-posedness.
         </p>
         <p>
-        The main part of the thesis extends the digraph-measure approach to heterogeneous mean-field limits to the Hilbert-space setting. The limiting object is not a single exchangeable McKean--Vlasov law, but a label-dependent family of path-space laws \((\mu_\alpha)_{\alpha\in I}\), referred to as the independent process. We construct the corresponding independent process, prove existence and uniqueness of the law-valued solution, and show that the empirical path measure of the particle system converges weakly in probability to the averaged limiting law \(\bar\mu=\int_I \mu_\alpha\,d\alpha\). A central additional result is a quantitative label-regularity theorem: under Lipschitz assumptions on the initial laws and on the fibers of the digraph measures, this regularity propagates to the limiting family \(\alpha\mapsto\mu_\alpha\). We also derive a weak nonlinear Kolmogorov equation for the time marginals of the limiting process.
+        The main part of the thesis extends the digraph-measure approach to heterogeneous mean-field limits to the Hilbert-space setting. The limiting object is not a single exchangeable McKean–Vlasov law, but a label-dependent family of path-space laws \((\mu_\alpha)_{\alpha\in I}\), referred to as the independent process. We construct the corresponding independent process, prove existence and uniqueness of the law-valued solution, and show that the empirical path measure of the particle system converges weakly in probability to the averaged limiting law \(\bar\mu=\int_I \mu_\alpha\,d\alpha\). A central additional result is a quantitative label-regularity theorem: under Lipschitz assumptions on the initial laws and on the fibers of the digraph measures, this regularity propagates to the limiting family \(\alpha\mapsto\mu_\alpha\). We also derive a weak nonlinear Kolmogorov equation for the time marginals of the limiting process.
         </p>
         <p>
         The thesis then analyses the assumptions behind this result. In particular, it discusses the continuity frontier of the theory by separating operator-analytic regularity, state-space regularity, and label-space regularity, and it gives explicit examples showing in what sense the Lipschitz assumptions are essential for the strong labelled conclusion. Finally, we study the case of analytic semigroups. In this parabolic setting, the independent process and the particle system gain additional spatial regularity in fractional-domain spaces \(H_\gamma\), and the mean-field convergence can be upgraded from \(C([0,T];H)\) to stronger path topologies \(C([\tau,T];H_\gamma)\), \(\tau>0\).
@@ -151,40 +186,28 @@
         <p>
         One of the main results is the Label Regularity Theorem, which states that the regularity of the initial conditions and that of the limit system's interactions propagate in time to yield a time-uniform Lipschitz estimate in the label variable:
         </p>
-        <div class="blog-equation blog-equation--theorem">
-        \[
-        \begin{aligned}
-        &\textbf{Theorem 2.4.1 (Label Regularity)}\\
-        &\text{Let } \mu=(\mu_\alpha)_{\alpha\in I}\in\widetilde{\mathcal N}_{\infty}
-        \text{ be a law-valued solution of the independent process.}\\
-        &\text{Then, there exists a constant}\\[0.75em]
-        &\qquad C_L=C_L(M,\omega,T,L_g,L_h,B_g,B_h,m_\eta,m_{\hat\eta},L_0,L_\eta,L_{\hat\eta})<\infty\\[0.75em]
-        &\text{such that for all } t\in[0,T]\\[0.75em]
-        &\qquad W_{2,t}(\mu_{\alpha_1},\mu_{\alpha_2})\le C_L|\alpha_1-\alpha_2|,
-        \qquad \alpha_1,\alpha_2\in I.\\[0.75em]
-        &\text{In particular, } W_{2,T}(\mu_{\alpha_1},\mu_{\alpha_2})\le C_L|\alpha_1-\alpha_2|
-        \text{ for all } \alpha_1,\alpha_2\in I.
-        \end{aligned}
-        \]
-        </div>
-        </section>
-
-        <section id="notes" class="sheet" data-sc-act="flow">
-
-            <header class="sheet-head">
-                <h2 class="sheet-title">Notes</h2>
-                <span class="sheet-tally" aria-hidden="true">3 notes</span>
-            </header>
-
-            <noscript><p class="reading-fallback-note">Open the original note files below.</p></noscript>
-            <div id="tim-posts-container" class="reading-notes">
-                <ul class="reading-fallback">
-                    <li><a href="tim-posts/fractagon-convergence-theorem.html">Fractagon Convergence Theorem</a></li>
-                    <li><a href="tim-posts/fyodorov-bouchaud-formula.html">Fyodorov-Bouchaud Formula</a></li>
-                    <li><a href="tim-posts/bounded-spectral-theorem.html">From Borel Functional Calculus to the Bounded Spectral Theorem</a></li>
-                </ul>
+        <div class="blog-equation blog-equation--theorem theorem">
+            <p class="theorem-title">Theorem 2.4.1 (Label Regularity)</p>
+            <p>
+            Let \(\mu=(\mu_\alpha)_{\alpha\in I}\in\widetilde{\mathcal N}_{\infty}\) be a law-valued solution of the independent process.
+            Then, there exists a constant
+            </p>
+            <div class="theorem-eq">
+            \[
+            C_L=C_L(M,\omega,T,L_g,L_h,B_g,B_h,m_\eta,m_{\hat\eta},L_0,L_\eta,L_{\hat\eta})<\infty
+            \]
             </div>
-
+            <p>such that for all \(t\in[0,T]\)</p>
+            <div class="theorem-eq">
+            \[
+            W_{2,t}(\mu_{\alpha_1},\mu_{\alpha_2})\le C_L|\alpha_1-\alpha_2|,
+            \qquad \alpha_1,\alpha_2\in I.
+            \]
+            </div>
+            <p>
+            In particular, \(W_{2,T}(\mu_{\alpha_1},\mu_{\alpha_2})\le C_L|\alpha_1-\alpha_2|\) for all \(\alpha_1,\alpha_2\in I\).
+            </p>
+        </div>
         </section>
 
     </main>
@@ -200,62 +223,14 @@
     </div><!-- /.region -->
 
     <script>
-        function syncReadingDisclosures() {
-            document.querySelectorAll('#tim-posts-container .blog-card').forEach((card, index) => {
-                const button = card.querySelector('.blog-toggle-btn');
-                const content = card.querySelector('.blog-content');
-                if (!button || !content) return;
-                const expanded = card.classList.contains('expanded');
-                content.id = 'reading-note-' + (index + 1);
-                button.setAttribute('aria-controls', content.id);
-                content.setAttribute('aria-hidden', String(!expanded));
-                content.inert = !expanded;
-            });
-        }
-        document.getElementById('tim-posts-container').addEventListener('click', (event) => {
-            const button = event.target.closest('.blog-toggle-btn');
-            if (!button) return;
-            syncReadingDisclosures();
-            // All notes are included in the single coordinated startup pass.
-            // Opening a disclosure changes visibility, not mathematical source.
-            // The existing toggleBlog handler refreshes geometry after opening.
+        /* reading.js fetches the notes and builds their previews and
+           windows. MathJax waits on this promise so that its first pass
+           sees every note; the timeout keeps the page's own mathematics
+           from waiting forever if the notes cannot be fetched. */
+        window.__timPostsReady = new Promise(function (resolve) {
+            window.__timPostsResolve = resolve;
+            setTimeout(resolve, 8000);
         });
-
-        async function loadTimPosts() {
-            const container = document.getElementById('tim-posts-container');
-
-            try {
-                const response = await fetch('tim-posts/posts.json');
-                if (!response.ok) throw new Error('The note index could not be loaded.');
-                const posts = await response.json();
-
-                const htmlParts = await Promise.all(
-                    posts.map(async (path) => {
-                        const postResponse = await fetch(path);
-                        if (!postResponse.ok) throw new Error('A note could not be loaded: ' + path);
-                        return postResponse.text();
-                    })
-                );
-
-                container.innerHTML = htmlParts.join('\n');
-                syncReadingDisclosures();
-
-            } catch (error) {
-                const message = document.createElement('p');
-                message.className = 'reading-error';
-                message.textContent = 'The notes could not be opened here. The original files are available below.';
-                container.prepend(message);
-                console.error('Failed to load Thinking in Measures posts:', error);
-            } finally {
-                /* The notes arrive after first paint, so the board has to be
-                   re-measured against them and the new rows armed. */
-                if (window.__chalkRefresh) window.__chalkRefresh();
-            }
-        }
-
-        // The container is already parsed. Share the fetch promise with MathJax
-        // so its first typesetting pass always sees the complete note markup.
-        window.__timPostsReady = loadTimPosts();
     </script>
 
     <script>
@@ -285,6 +260,7 @@
     <script src="assets/scrollcraft/scrollcraft.js" defer></script>
     <script src="stochastic.js" defer></script>
     <script src="mosaic.js" defer></script>
+    <script src="reading.js" defer></script>
 
 </body>
 

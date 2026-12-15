@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Page not found | Alejandro Morera Alvarez</title>
+    <meta name="robots" content="noindex">
+    <meta name="theme-color" content="#f8faf6">
+    <meta name="color-scheme" content="light">
+
+    <!-- Self-contained on purpose: a 404 is served at any path depth, so
+         it cannot rely on a relative stylesheet or asset. The links home
+         are resolved by the script below for both a domain root and a
+         project sub-path. -->
+    <style>
+        *, *::before, *::after { box-sizing: border-box; }
+        html { -webkit-text-size-adjust: 100%; }
+        body {
+            margin: 0; min-height: 100vh; display: grid; place-items: center; padding: 2rem 1.25rem;
+            font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            color: #243e50; background: #f8faf6;
+            background-image:
+                linear-gradient(rgba(36, 62, 80, 0.045) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(36, 62, 80, 0.045) 1px, transparent 1px);
+            background-size: 32px 32px;
+        }
+        main { width: 100%; max-width: 34rem; padding: 2.5rem 2rem; background: #fffefa; border: 1px solid #d5e0e5; border-radius: 2px; box-shadow: 0 8px 30px rgba(34, 61, 79, 0.04); }
+        .mark, h1 { font-family: 'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, serif; }
+        .mark { display: inline-block; margin-bottom: 2rem; font-weight: 700; font-size: 1.25rem; letter-spacing: -0.02em; color: #203c50; text-decoration: none; }
+        h1 { margin: 0 0 0.75rem; font-size: clamp(1.7rem, 5vw, 2.25rem); line-height: 1.15; letter-spacing: -0.035em; color: #203c50; }
+        p { margin: 0 0 1rem; font-size: 1.0625rem; line-height: 1.7; }
+        .path { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.9em; overflow-wrap: anywhere; color: #536d7b; }
+        ul { list-style: none; display: flex; flex-wrap: wrap; gap: 0.75rem; margin: 1.75rem 0 0; padding: 0; }
+        ul a { display: inline-flex; align-items: center; min-height: 44px; padding: 0.55rem 1.1rem; border: 1px solid #b9ccdf; border-radius: 2px; background: #fff; color: #285ec7; font-weight: 560; font-size: 0.95rem; text-decoration: none; }
+        ul a:hover { border-color: #285ec7; background: #f4f8fc; }
+        ul li:first-child a { background: #285ec7; border-color: #285ec7; color: #fff; }
+        ul li:first-child a:hover { background: #1f4fae; }
+        a:focus-visible { outline: 3px solid #285ec7; outline-offset: 4px; }
+    </style>
+
+</head>
+
+<body>
+
+    <main>
+        <a class="mark" href="/" data-home="">alemoralv.</a>
+        <h1>This page is not here.</h1>
+        <p>The address <span class="path" id="path"></span> does not lead to anything on this site. If you followed a link to a document, it may not have been published yet.</p>
+        <ul>
+            <li><a href="/" data-home="">Home</a></li>
+            <li><a href="/thinking-in-measures.html" data-home="thinking-in-measures.html">Thinking in Measures</a></li>
+        </ul>
+    </main>
+
+    <script>
+        (function () {
+            /* On a project page (user.github.io/repo/) the site lives one
+               folder down; on its own domain it lives at the root. */
+            var base = '/';
+            if (/\.github\.io$/.test(location.hostname)) {
+                var first = location.pathname.split('/')[1];
+                if (first) base = '/' + first + '/';
+            }
+            document.querySelectorAll('[data-home]').forEach(function (link) {
+                link.setAttribute('href', base + link.getAttribute('data-home'));
+            });
+            var path = document.getElementById('path');
+            if (path) path.textContent = location.pathname;
+        })();
+    </script>
+
+</body>
+
+</html>

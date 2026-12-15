@@ -4,6 +4,13 @@
 
 > **Homepage presentation update, 2026-09-07.** The current page uses `board.css` plus a homepage-only `daylight.css`/`daylight.js` layer, an unchanged Scroll Craft engine, and optimized KIE-generated decorative backgrounds. Existing copy and link targets remain fixed. The latest user request supersedes the historical dark visual direction below. The site remains static with no build step; optional browser/asset tools are isolated in `scrollcraft/builds/daylight`.
 
+> **Blog form and type, 2026-12-15 (requested by the user).** Supersedes the earlier "content is fixed" and "refuses a feed of cards" positions where they conflict.
+> - **Type.** Words are set in Source Serif 4; interface text (index, buttons, labels) uses the system font. Archivo is no longer loaded. `finish.css` is loaded last on both pages and owns type and section surfaces.
+> - **Surfaces.** Sections no longer sit on rectangular panels. A feathered veil with no edge quietens the background behind the text.
+> - **Homepage content.** New About Me text supplied by the user. Removed at the user's request: the "Mathematics, with curiosity." kicker, the "A small experiment in chance" path widget, and the "There's always more to explore / Say hello" footer line.
+> - **Thinking in Measures.** Notes come first, as previews three across (`reading.js` builds them from the fragments in `tim-posts/`: subject, title, first paragraph, first equation). A preview opens the whole note in a `<dialog>` window that grows from the card and closes back to it; on a phone it is a sheet from the bottom edge. Each note keeps its file name as its address (`thinking-in-measures.html#fyodorov-bouchaud-formula`, sections `#…-s3`), Back closes it, and the window has a contents list, a progress line, copy-link and close. Motion follows the apple-design skill from `emilkowalski/skills`: feedback on press, one reversible transition for open and close, symmetric paths, reduced-motion and reduced-transparency forms.
+> - No note file was edited. The Label Regularity theorem is set as wrapping text with two displayed lines. `404.html` is self-contained. Still static, no build step.
+
 <!-- impeccable:product-schema 1 -->
 
 ## Platform

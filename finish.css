@@ -1,0 +1,131 @@
+/* ==============================================================
+   finish.css — type and surface, shared by both pages, loaded last
+
+   Two decisions, stated once.
+
+   TYPE. Words are set in Source Serif 4, a text serif with optical
+   sizes, so prose sits beside the mathematics the way it does in a
+   paper. Everything that is interface rather than writing — the
+   index, buttons, labels, counts — uses the reader's own system
+   font. Tracking follows size: display type is tightened slightly,
+   text is left alone, small capitals are opened.
+
+   SURFACE. A section is not a panel laid on the background. The
+   background is quietened behind the text by a feathered veil with
+   no edge, so the page reads as one sheet of paper.
+   ============================================================== */
+
+body.daylight {
+    --serif: 'Source Serif 4', 'Iowan Old Style', 'Palatino Linotype', Palatino, 'Book Antiqua', Georgia, serif;
+    --ui: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    --sc-font-display: var(--serif);
+    --sc-font-text: var(--serif);
+    font-family: var(--serif);
+    font-optical-sizing: auto;
+    font-variation-settings: normal;
+    letter-spacing: 0;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+}
+body.daylight * { font-variation-settings: normal; }
+
+/* --- interface: the system font ------------------------------ */
+
+body.daylight .index,
+body.daylight .boxed,
+body.daylight button,
+body.daylight .skip,
+body.daylight .wires,
+body.daylight .sheet-tally,
+body.daylight .academic-category h3,
+body.daylight .academic-list-container .where,
+body.daylight .colophon,
+body.daylight .blog-meta,
+body.daylight .thesis-abstract-head,
+body.daylight .reading-jumps,
+body.daylight ul.project-list li a {
+    font-family: var(--ui);
+}
+body.daylight .index-mark { font-family: var(--serif); font-weight: 600; font-size: 1.35rem; letter-spacing: -0.015em; }
+body.daylight .index-link { letter-spacing: 0; }
+
+/* --- display ------------------------------------------------- */
+
+body.daylight .masthead-name,
+body.daylight .masthead-title,
+body.reading.daylight .masthead--reading .masthead-name {
+    font-family: var(--serif);
+    font-weight: 560;
+    letter-spacing: -0.022em;
+    line-height: 1.02;
+}
+body.daylight .sheet-title,
+body.reading.daylight .sheet-title {
+    font-family: var(--serif);
+    font-weight: 560;
+    font-size: clamp(1.75rem, 2.7vw, 2.35rem);
+    letter-spacing: -0.016em;
+    line-height: 1.15;
+}
+body.daylight .sheet-tally { font-size: 0.7rem; letter-spacing: 0.08em; }
+
+/* --- text ---------------------------------------------------- */
+
+body.daylight .masthead-bio { font-size: 1.09rem; line-height: 1.68; letter-spacing: 0; }
+body.daylight .about-text-wrapper { max-width: 68ch; }
+body.daylight #about .about-text-wrapper p { font-size: 1.14rem; line-height: 1.7; letter-spacing: 0; text-wrap: pretty; }
+body.daylight #about .about-text-wrapper p + p { max-width: none; margin-top: 1.15rem; }
+body.daylight #about .about-text-wrapper p:first-child { font-size: clamp(1.3rem, 1.9vw, 1.5rem); line-height: 1.5; letter-spacing: -0.008em; color: var(--chalk); }
+body.daylight #about .about-text-wrapper strong { font-weight: 620; color: var(--chalk); }
+body.daylight ul.project-list strong { font-size: 1.1rem; font-weight: 600; letter-spacing: -0.005em; }
+body.daylight ul.resource-list li a { font-size: 1.1rem; letter-spacing: 0; }
+body.daylight .academic-list-container li { font-size: 1rem; }
+body.daylight .module-btn { font-family: var(--serif); font-size: 1.03rem; }
+body.daylight .module-references li { font-size: 0.92rem; line-height: 1.55; }
+body.daylight .wire-val { font-size: 0.9rem; }
+
+/* --- surface: a veil, not a panel ----------------------------- */
+
+body.stochastic:not(.reading) .sheet::after,
+body.reading.daylight .sheet::after {
+    content: '';
+    display: block;
+    position: absolute;
+    inset: -2.5rem -3.5rem;
+    z-index: -1;
+    pointer-events: none;
+    background: rgba(248, 250, 246, 0.93);
+    border-radius: 4rem;
+    filter: blur(34px);
+}
+body.reading.daylight .sheet {
+    padding: 0;
+    background: none;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+}
+body.reading.daylight .work { max-width: 1120px; gap: clamp(4rem, 7vw, 6.5rem); padding-inline: var(--day-gutter); }
+body.daylight .colophon,
+body.stochastic .colophon { background: transparent; }
+body.daylight .colophon-inner { align-items: center; }
+body.daylight .colophon .qed { display: none; }
+body.mosaic-page .mosaic-pause { margin-top: 0; }
+
+@media (max-width: 700px) {
+    body.stochastic:not(.reading) .sheet::after,
+    body.reading.daylight .sheet::after { inset: -1.5rem -1.25rem; filter: blur(22px); border-radius: 2rem; }
+    body.daylight #about .about-text-wrapper p { font-size: 1.08rem; }
+    body.daylight #about .about-text-wrapper p:first-child { font-size: 1.24rem; }
+    body.reading.daylight .work { padding-inline: 1.25rem; }
+    body.reading.daylight .sheet { padding: 0; }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+    body.stochastic:not(.reading) .sheet::after,
+    body.reading.daylight .sheet::after { background: #f8faf6; }
+}
+
+@media print {
+    body.daylight .sheet::after { display: none !important; }
+}

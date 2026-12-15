@@ -1,0 +1,271 @@
+/* ==============================================================
+   reading-tools.css — Thinking in Measures as a blog
+
+   Loaded after reading-daylight.css. Nothing here restyles a note's
+   own words. It lays the notes out as previews, three across, and
+   sets the window a note opens in; inside that window it keeps the
+   measure, the contents list, the scroll cues on wide equations and
+   the print form. The previews and windows are built by reading.js.
+   ============================================================== */
+
+body.reading.daylight {
+    /* ch is the width of "0", which is wide in Archivo: 75ch set
+       nearly 100 characters to the line. 64ch sets about 80. */
+    --reading-measure: 64ch;
+    --eq-bg: #f4f8fc;
+}
+
+body.reading.daylight .sheet > p,
+body.reading.daylight .blog-body p { font-size: 1.0625rem; line-height: 1.78; }
+body.reading.daylight .blog-body p,
+body.reading.daylight .sheet > p { text-wrap: pretty; }
+body.reading.daylight .blog-meta { font-size: 0.8rem; line-height: 1.6; letter-spacing: 0.01em; }
+
+
+/* --- headings inside a note ---------------------------------- */
+
+/* Two notes mark their sections as a bold paragraph. reading.js
+   reports those as headings; this gives them a heading's air. */
+body.reading.daylight .blog-body p.note-heading { margin-top: 2.5rem; margin-bottom: 0.9rem; font-size: 1.1rem; line-height: 1.45; color: #254c75; letter-spacing: -0.015em; }
+body.reading.daylight .blog-body p.note-heading--sub { margin-top: 2rem; font-size: 1.0625rem; }
+
+/* --- equations that continue past the edge ------------------- */
+
+/* Scroll shadows: the two `local` layers travel with the content and
+   cover the two fixed shadows whenever that end has been reached. */
+body.reading.daylight .blog-equation,
+body.reading.daylight .theorem-eq {
+    background:
+        linear-gradient(to right, var(--eq-bg) 35%, transparent) left center / 2.5rem 100% no-repeat local,
+        linear-gradient(to left, var(--eq-bg) 35%, transparent) right center / 2.5rem 100% no-repeat local,
+        linear-gradient(to right, rgba(32, 63, 105, 0.2), transparent) left center / 0.85rem 100% no-repeat scroll,
+        linear-gradient(to left, rgba(32, 63, 105, 0.2), transparent) right center / 0.85rem 100% no-repeat scroll,
+        var(--eq-bg);
+}
+body.reading.daylight .blog-equation--theorem { --eq-bg: #f1f6fc; }
+body.reading.daylight .blog-equation.is-scrollable:focus-visible,
+body.reading.daylight .theorem-eq.is-scrollable:focus-visible { outline-offset: 2px; }
+
+/* --- the theorem, as text ------------------------------------ */
+
+/* The statement is prose with mathematics in it, so it wraps like
+   prose. Only its two displayed lines scroll, each on its own. */
+body.reading.daylight .theorem { overflow: visible; background: var(--eq-bg); }
+body.reading.daylight .theorem p { max-width: none; margin: 0; font-size: 1.0625rem; line-height: 1.7; color: #203f69; }
+body.reading.daylight .theorem p + p { margin-top: 0; }
+body.reading.daylight .theorem .theorem-title { margin-bottom: 0.5rem; font-weight: 650; letter-spacing: -0.01em; }
+body.reading.daylight .theorem-eq { margin: 0.35rem 0; padding: 0.15rem 0 0.15rem 1.5rem; overflow-x: auto; overflow-y: hidden; overscroll-behavior-x: contain; scrollbar-color: #8fa8bd #eaf0f6; }
+body.reading.daylight .theorem-eq mjx-container[display='true'] { margin: 0.5rem 0 !important; text-align: left; }
+
+/* --- contents of a note -------------------------------------- */
+
+body.reading.daylight .note-contents { max-width: var(--reading-measure); margin: 0 0 2rem; padding: 1rem 1.25rem 1.1rem; border: 1px solid #d5e0e5; border-radius: 2px; background: #f8fbfa; }
+body.reading.daylight .blog-body .note-contents-title { margin: 0 0 0.4rem; font-size: 0.76rem; line-height: 1.6; font-weight: 600; letter-spacing: 0.11em; text-transform: uppercase; color: #536d7b; }
+body.reading.daylight .note-contents ol { list-style: none; margin: 0; padding: 0; }
+body.reading.daylight .note-contents li { margin: 0; }
+body.reading.daylight .note-contents li.is-sub { padding-left: 1.25rem; }
+body.reading.daylight .note-contents a { display: block; padding: 0.3rem 0; font-size: 0.95rem; line-height: 1.45; text-decoration-thickness: 1px; text-underline-offset: 0.2em; }
+body.reading.daylight .note-contents li.is-sub a { font-size: 0.9rem; }
+
+/* --- link and close ------------------------------------------ */
+
+body.reading.daylight .note-end { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem; max-width: none; margin-top: 2.5rem; padding-top: 1.5rem; border-top: 1px solid #d5e0e5; }
+body.reading.daylight .note-tool {
+    display: inline-flex; align-items: center; gap: 0.5rem; min-height: 44px; padding: 0.55rem 1rem;
+    border: 1px solid #b9ccdf; border-radius: 2px; background: #fff; color: #285ec7;
+    font: inherit; font-size: 0.88rem; font-weight: 560; letter-spacing: -0.005em; cursor: pointer;
+    transition: border-color 160ms ease, background-color 160ms ease, color 160ms ease;
+}
+body.reading.daylight .note-tool:hover { border-color: #285ec7; background: #f4f8fc; }
+body.reading.daylight .note-tool[data-state='done'] { color: #1f6b52; border-color: #9cc7b5; }
+body.reading.daylight .note-status { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* --- the previews: three across ------------------------------ */
+
+html:has(body.reading) { scrollbar-gutter: stable; }
+html:has(dialog.note-window[open]) { overflow: hidden; }
+
+body.reading.daylight .note-grid {
+    list-style: none; margin: 0; padding: 0;
+    display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.5rem;
+}
+body.reading.daylight .note-grid-item { display: flex; margin: 0; padding: 0; border: 0; }
+body.reading.daylight .note-card {
+    display: flex; flex-direction: column; width: 100%; overflow: hidden;
+    background: #fffefa; color: inherit; text-decoration: none;
+    border: 1px solid #d9e3e6; border-radius: 14px;
+    box-shadow: 0 1px 2px rgba(34, 61, 79, 0.05), 0 10px 26px -14px rgba(34, 61, 79, 0.18);
+    transition: transform 240ms cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 240ms ease, border-color 240ms ease;
+    -webkit-tap-highlight-color: transparent;
+}
+/* The press answers at once, before anything opens. */
+body.reading.daylight .note-card:active { transform: scale(0.982); transition-duration: 90ms; }
+body.reading.daylight .note-card:focus-visible { outline-offset: 3px; }
+
+body.reading.daylight .note-card-figure {
+    display: flex; align-items: center; height: 7.5rem; padding: 0 1.5rem; overflow: hidden;
+    background: #f1f6fb; border-bottom: 1px solid #e2eaf0; color: #203f69; font-size: 0.9rem;
+    -webkit-mask-image: linear-gradient(90deg, #000 76%, transparent 97%);
+    mask-image: linear-gradient(90deg, #000 76%, transparent 97%);
+}
+body.reading.daylight .note-card-figure mjx-container { margin: 0 !important; text-align: left !important; white-space: nowrap; }
+body.reading.daylight .note-card-text { display: flex; flex: 1; flex-direction: column; gap: 0.65rem; padding: 1.35rem 1.5rem 1.3rem; }
+body.reading.daylight .note-card-topics,
+body.reading.daylight .note-article-topics { font-family: var(--ui); font-size: 0.7rem; font-weight: 600; line-height: 1.5; letter-spacing: 0.08em; text-transform: uppercase; color: #536d7b; }
+body.reading.daylight .note-card-title { font-size: 1.36rem; font-weight: 600; line-height: 1.22; letter-spacing: -0.012em; color: #203c50; text-wrap: balance; }
+body.reading.daylight .note-card-excerpt {
+    display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 4; line-clamp: 4; overflow: hidden;
+    font-size: 1rem; line-height: 1.58; color: #40596a;
+}
+body.reading.daylight .note-card-foot { display: flex; justify-content: space-between; align-items: center; gap: 1rem; margin-top: auto; padding-top: 0.85rem; font-family: var(--ui); font-size: 0.8rem; color: #536d7b; }
+body.reading.daylight .note-card-more { display: inline-flex; align-items: center; gap: 0.4rem; font-weight: 600; color: #285ec7; }
+body.reading.daylight .note-card-more::after { content: '→'; transition: transform 240ms cubic-bezier(0.2, 0.8, 0.2, 1); }
+
+@media (hover: hover) and (pointer: fine) {
+    body.reading.daylight .note-card:hover { transform: translateY(-3px); border-color: #b9ccdf; box-shadow: 0 2px 4px rgba(34, 61, 79, 0.05), 0 22px 40px -18px rgba(34, 61, 79, 0.3); }
+    body.reading.daylight .note-card:hover:active { transform: translateY(-1px) scale(0.985); }
+    body.reading.daylight .note-card:hover .note-card-more::after { transform: translateX(3px); }
+}
+@media (max-width: 1000px) { body.reading.daylight .note-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 640px) { body.reading.daylight .note-grid { grid-template-columns: minmax(0, 1fr); gap: 1.1rem; } }
+
+/* --- the window a note opens in ------------------------------- */
+
+/* Open and closed are two states of one transition, so a window
+   that is closing can be reopened from wherever it has got to. The
+   curve is a critically damped settle: quick away, no overshoot.
+   Leaving is shorter than arriving. */
+dialog.note-window {
+    position: fixed; inset: 0; margin: auto;
+    width: min(56rem, calc(100vw - 3rem)); height: calc(100dvh - 3rem);
+    max-width: none; max-height: none; padding: 0; overflow: hidden;
+    border: 0; border-radius: 18px; background: #fffefa; color: #243e50;
+    box-shadow: 0 0 0 1px rgba(32, 60, 80, 0.08), 0 32px 80px -24px rgba(18, 38, 56, 0.5);
+    opacity: 0; transform: translateY(12px) scale(0.955);
+    transition: transform 300ms cubic-bezier(0.32, 0.72, 0, 1), opacity 180ms ease;
+}
+dialog.note-window[open] { display: flex; flex-direction: column; }
+dialog.note-window.is-open { opacity: 1; transform: none; transition: transform 480ms cubic-bezier(0.32, 0.72, 0, 1), opacity 220ms ease; }
+dialog.note-window:focus { outline: none; }
+dialog.note-window::backdrop {
+    background: rgba(22, 38, 50, 0.36);
+    -webkit-backdrop-filter: blur(7px) saturate(120%); backdrop-filter: blur(7px) saturate(120%);
+    opacity: 0; transition: opacity 260ms ease;
+}
+dialog.note-window.is-open::backdrop { opacity: 1; transition-duration: 380ms; }
+
+/* The bar floats over the note, which scrolls beneath it. */
+.note-window-bar {
+    position: absolute; top: 0; left: 0; right: 0; z-index: 2;
+    display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+    height: 3.5rem; padding: 0 0.75rem 0 1.5rem;
+    background: rgba(255, 254, 250, 0.78);
+    -webkit-backdrop-filter: blur(18px) saturate(160%); backdrop-filter: blur(18px) saturate(160%);
+    border-bottom: 1px solid transparent; transition: border-color 200ms ease;
+}
+dialog.note-window.is-scrolled .note-window-bar { border-bottom-color: rgba(37, 70, 80, 0.14); }
+.note-window-where { font-family: var(--ui); font-size: 0.78rem; font-weight: 600; letter-spacing: 0.02em; color: #536d7b; }
+.note-window-close {
+    display: grid; place-items: center; width: 2.75rem; height: 2.75rem; padding: 0;
+    border: 0; border-radius: 50%; background: transparent; color: #36566a; cursor: pointer;
+    transition: background-color 160ms ease, transform 120ms ease;
+}
+.note-window-close:hover { background: rgba(37, 70, 80, 0.09); }
+.note-window-close:active { transform: scale(0.92); }
+body.reading.daylight .note-window-close:focus-visible { outline-offset: -4px; }
+.note-window-progress { position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; background: #285ec7; transform-origin: 0 50%; transform: scaleX(var(--progress, 0)); }
+
+.note-window-scroll { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; scroll-padding-top: 4.5rem; scrollbar-color: #b8c8d3 transparent; }
+.note-article { width: min(100%, 46rem); margin: 0 auto; padding: 5.5rem 2rem 3.5rem; }
+.note-article-head { margin-bottom: 2.25rem; padding-bottom: 1.75rem; border-bottom: 1px solid #d5e0e5; }
+body.reading.daylight .note-article-title { margin: 0.6rem 0 0.75rem; font-family: var(--serif); font-size: clamp(1.9rem, 4.2vw, 2.7rem); font-weight: 580; line-height: 1.1; letter-spacing: -0.02em; color: #203c50; text-wrap: balance; }
+body.reading.daylight .note-article-time { margin: 0; font-family: var(--ui); font-size: 0.85rem; color: #536d7b; }
+body.reading.daylight .note-article .blog-body { overflow: visible; }
+body.reading.daylight .note-article .blog-body > * { max-width: none; }
+body.reading.daylight .note-article .blog-body > :last-child { padding-bottom: 0; }
+body.reading.daylight .note-article .note-contents { max-width: none; }
+
+@media (max-width: 700px) {
+    /* On a phone the window is a sheet that rises from the bottom
+       edge and goes back down the same way. */
+    dialog.note-window {
+        inset: auto 0 0 0; margin: 0; width: 100vw; height: calc(100dvh - 1.75rem);
+        border-radius: 18px 18px 0 0; opacity: 1; transform: translateY(100%);
+        transition: transform 320ms cubic-bezier(0.32, 0.72, 0, 1);
+    }
+    dialog.note-window.is-open { transform: none; transition: transform 520ms cubic-bezier(0.32, 0.72, 0, 1); }
+    .note-window-bar { padding-left: 1.15rem; padding-right: 0.4rem; }
+    .note-article { padding: 4.75rem 1.15rem 2.5rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    /* No travel: the window and the dimming simply fade. */
+    dialog.note-window,
+    dialog.note-window.is-open { transform: none; transition: opacity 160ms ease; }
+    dialog.note-window { opacity: 0; }
+    dialog.note-window.is-open { opacity: 1; }
+    body.reading.daylight .note-card,
+    body.reading.daylight .note-card-more::after,
+    body.reading.daylight .note-tool { transition: none; }
+    body.reading.daylight .note-card:hover,
+    body.reading.daylight .note-card:active { transform: none; }
+}
+@media (prefers-reduced-transparency: reduce) {
+    .note-window-bar { background: #fffefa; -webkit-backdrop-filter: none; backdrop-filter: none; }
+    dialog.note-window::backdrop { -webkit-backdrop-filter: none; backdrop-filter: none; background: rgba(22, 38, 50, 0.6); }
+}
+
+@media (max-width: 700px) {
+    body.reading.daylight .sheet > p,
+    body.reading.daylight .blog-body p,
+    body.reading.daylight .theorem p { font-size: 1rem; line-height: 1.75; }
+    body.reading.daylight .blog-meta { font-size: 0.78rem; }
+    body.reading.daylight .note-contents { padding: 0.85rem 1rem; }
+    body.reading.daylight .note-contents a { padding: 0.45rem 0; }
+    body.reading.daylight .theorem-eq { padding-left: 0.5rem; }
+    body.reading.daylight .note-end .note-tool { flex: 1 1 auto; justify-content: center; }
+}
+
+
+/* --- on paper ------------------------------------------------- */
+
+/* Every note is printed whole, in black on white, without the
+   board, the index, the previews or the controls. */
+@media print {
+    body.reading.daylight { background: #fff !important; color: #000; }
+    body.reading.daylight .index,
+    body.reading.daylight .skip,
+    body.reading.daylight .mosaic-background,
+    body.reading.daylight .stochastic-margins,
+    body.reading.daylight .stochastic-hero-world,
+    body.reading.daylight .masthead-board,
+    body.reading.daylight .chalk-plane,
+    body.reading.daylight .reading-sketch,
+    body.reading.daylight .reading-jumps,
+    body.reading.daylight #notes,
+    body.reading.daylight .note-contents,
+    body.reading.daylight .note-end,
+    body.reading.daylight .note-window-bar,
+    body.reading.daylight .mosaic-pause,
+    body.reading.daylight .qed { display: none !important; }
+    body.reading.daylight .masthead--reading { min-height: 0; padding: 0 0 1rem; }
+    body.reading.daylight .masthead--reading .masthead-inner { display: block; padding: 0; }
+    body.reading.daylight .masthead--reading .masthead-name { font-size: 2.2rem; margin-bottom: 0.75rem; }
+    body.reading.daylight .work { display: block; padding: 0; max-width: none; }
+    body.reading.daylight .sheet { margin: 0 0 2rem; opacity: 1 !important; transform: none !important; }
+    body.reading.daylight .sheet *,
+    body.reading.daylight .masthead--reading *,
+    dialog.note-window * { opacity: 1 !important; transform: none !important; animation: none !important; clip-path: none !important; color: #000 !important; }
+    dialog.note-window { display: block !important; position: static !important; width: auto; height: auto; margin: 0; overflow: visible; border-radius: 0; box-shadow: none; background: none; opacity: 1; transform: none; break-before: page; }
+    .note-window-scroll { overflow: visible; }
+    .note-article { width: auto; padding: 0; }
+    body.reading.daylight .blog-equation,
+    body.reading.daylight .theorem-eq { overflow: visible; background: none; break-inside: avoid; }
+    body.reading.daylight .blog-diagram { break-inside: avoid; }
+    body.reading.daylight .blog-body p,
+    body.reading.daylight .sheet > p { font-size: 10.5pt; line-height: 1.55; max-width: none; orphans: 3; widows: 3; }
+    body.reading.daylight .note-heading,
+    body.reading.daylight .blog-section-title,
+    body.reading.daylight .blog-subsection-title { break-after: avoid; }
+    body.reading.daylight .blog-body a[href$='.pdf']::after { content: ' (' attr(href) ')'; font-size: 0.85em; }
+}
