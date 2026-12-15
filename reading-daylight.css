@@ -45,7 +45,6 @@ body.reading.daylight .reading-sketch {
     padding: 1.5rem 0 0;
 }
 body.reading.daylight .reading-sketch img { width: 100%; height: 265px; object-fit: contain; opacity: 0.78; }
-body.reading.daylight .reading-sketch figcaption { margin-top: 0.5rem; padding-left: 0.5rem; font-family: 'Caveat', 'Segoe Script', cursive; color: #4c7286; font-size: 1.6rem; line-height: 1.2; text-align: center; transform: rotate(-3deg); }
 
 /* Every long text and equation has an opaque reading surface. Only the
    surrounding gutters carry the moving paths, never the text's background. */
@@ -121,7 +120,6 @@ body.reading.daylight .colophon { max-width: 1160px; }
     body.reading.daylight .masthead--reading .masthead-inner { gap: 1.5rem; grid-template-columns: minmax(0, 1.5fr) minmax(0, 0.65fr); }
     body.reading.daylight .masthead--reading .masthead-name { font-size: 3.65rem; }
     body.reading.daylight .reading-sketch img { height: 230px; }
-    body.reading.daylight .reading-sketch figcaption { font-size: 1.35rem; }
 }
 @media (max-width: 700px) {
     body.reading.daylight .masthead--reading { padding-bottom: 2rem; }
@@ -132,7 +130,6 @@ body.reading.daylight .colophon { max-width: 1160px; }
     body.reading.daylight .reading-sub { font-size: 0.95rem; }
     body.reading.daylight .reading-sketch { margin: 1.25rem 0 0; padding: 0; }
     body.reading.daylight .reading-sketch img { height: 130px; width: 90%; margin: 0 auto; opacity: 0.6; }
-    body.reading.daylight .reading-sketch figcaption { margin-top: -0.1rem; font-size: 1.4rem; }
     body.reading.daylight .work { padding-inline: 0.85rem; gap: 2rem; }
     body.reading.daylight .sheet { padding: 1.4rem 1rem; }
     body.reading.daylight .sheet-head { margin-bottom: 1.5rem; }
@@ -146,6 +143,5 @@ body.reading.daylight .colophon { max-width: 1160px; }
     body.reading.daylight .colophon { padding-inline: 1.5rem; }
 }
 @media (prefers-reduced-motion: reduce) {
-    body.reading.daylight .reading-sketch figcaption { transform: none; }
     body.reading.daylight .blog-content { transition: none; }
 }
