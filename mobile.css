@@ -1,0 +1,218 @@
+/* ==============================================================
+   mobile.css — the phone composition, loaded last on both pages
+
+   On a phone the site should feel like a well-made app, not a
+   shrunken desktop page: a light glass bar that tucks away while
+   you read, rows you can swipe, long records folded until asked
+   for, and windows that rise as sheets you can pull back down.
+   Everything here sits behind a width query, so the desktop page
+   is untouched. mobile.js adds the behaviour these rules style.
+   ============================================================== */
+
+/* Only the phone uses these; mobile.js adds them on every width. */
+.m-more, .m-rail { display: none; }
+
+@media (max-width: 760px) {
+
+    .m-more { display: flex; }
+    .m-rail { display: flex; }
+
+    html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+    body.daylight a,
+    body.daylight button { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+
+    /* --- the bar ------------------------------------------------
+       Two rows: the mark and the notes link, then the sections.
+       Scrolling down tucks the first row away so only the section
+       strip stays; scrolling up brings it back. */
+    body.daylight .index {
+        background: rgba(248, 250, 246, 0.8);
+        -webkit-backdrop-filter: blur(18px) saturate(170%);
+        backdrop-filter: blur(18px) saturate(170%);
+        border-bottom: 1px solid rgba(37, 70, 80, 0.1);
+        padding-top: env(safe-area-inset-top, 0px);
+        transform: translateY(0);
+        transition: transform 380ms cubic-bezier(0.32, 0.72, 0, 1), box-shadow 300ms ease;
+        will-change: transform;
+    }
+    body.daylight .index.is-tucked { transform: translateY(calc(-1 * var(--m-tuck, 3.25rem))); }
+    body.daylight .index.is-lifted { box-shadow: 0 10px 24px -20px rgba(22, 44, 60, 0.55); }
+
+    body.daylight .index-inner {
+        flex-wrap: wrap;
+        gap: 0 0.75rem;
+        padding: 0.45rem max(var(--day-gutter), env(safe-area-inset-right, 0px)) 0 max(var(--day-gutter), env(safe-area-inset-left, 0px));
+    }
+    body.daylight .index-mark { min-height: 2.75rem; font-size: 1.22rem; letter-spacing: -0.01em; }
+    body.daylight .index-cta {
+        min-height: 2.25rem; margin-left: auto; padding: 0.4rem 0.85rem;
+        border-radius: 999px; font-size: 0.74rem; font-weight: 600;
+        background: rgba(255, 255, 255, 0.72); border-color: rgba(40, 94, 199, 0.28);
+        transition: transform 140ms ease, background-color 160ms ease;
+    }
+    body.daylight .index-cta:active { transform: scale(0.96); }
+
+    /* The section strip scrolls sideways; its edges fade only where
+       there is more to see (mobile.js sets the two classes). */
+    body.daylight .index-list {
+        gap: 0.35rem;
+        margin: 0 calc(-1 * var(--day-gutter));
+        padding: 0.3rem var(--day-gutter) 0.5rem;
+        width: auto;
+        flex: 1 1 calc(100% + 2 * var(--day-gutter));
+        scroll-snap-type: x proximity;
+        scroll-padding-inline: var(--day-gutter);
+        overscroll-behavior-x: contain;
+        --fade-l: 0px; --fade-r: 0px;
+        -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 var(--fade-l), #000 calc(100% - var(--fade-r)), transparent 100%);
+        mask-image: linear-gradient(90deg, transparent 0, #000 var(--fade-l), #000 calc(100% - var(--fade-r)), transparent 100%);
+    }
+    body.daylight .index-list.has-more-left { --fade-l: 1.75rem; }
+    body.daylight .index-list.has-more-right { --fade-r: 2.25rem; }
+    body.daylight .index-list li { scroll-snap-align: start; }
+
+    /* Sections read as soft pills; the one you are in is filled. */
+    body.daylight .index-link {
+        min-height: 2.15rem; padding: 0 0.8rem;
+        border: 0; border-radius: 999px;
+        font-size: 0.78rem; font-weight: 550; color: #536d7b;
+        transition: background-color 220ms ease, color 220ms ease, transform 120ms ease;
+    }
+    body.daylight .index-link:hover { border: 0; }
+    body.daylight .index-link.is-here { color: #fff; background: var(--chalk-blue); border: 0; }
+    body.daylight .index-link:active { transform: scale(0.95); }
+
+    html:has(body.daylight) { scroll-padding-top: 6.5rem; }
+
+    /* --- the opening ------------------------------------------- */
+    body.daylight .masthead-inner { padding-top: 1.75rem; }
+    body.daylight .masthead-name { margin-bottom: 1.1rem; }
+    body.daylight .masthead-bio { font-size: 1rem; line-height: 1.65; color: #3c5566; }
+    body.daylight .wires { margin-top: 1.5rem; }
+    body.daylight .wires a { min-height: 2.75rem; align-items: center; }
+    body.daylight .wires a:active { background: rgba(40, 94, 199, 0.06); }
+    body.daylight .chalkmarks { gap: 0.55rem; }
+    body.daylight .chalkmark {
+        width: 2.75rem; height: 2.75rem; border-radius: 12px;
+        background: rgba(255, 255, 255, 0.7);
+        transition: transform 120ms ease, background-color 160ms ease;
+    }
+    body.daylight .chalkmark:active { transform: scale(0.92); }
+
+    /* The two document buttons share one row, equal and calm. */
+    body.daylight .masthead-plate figcaption { display: grid; grid-template-columns: 1fr 1fr; gap: 0.6rem; }
+    body.daylight .masthead-plate figcaption .boxed { width: 100%; min-height: 3rem; border-radius: 12px; }
+    body.daylight .boxed:active { transform: scale(0.97); }
+
+    /* --- sections ---------------------------------------------- */
+    body.daylight .work { gap: 3rem; }
+    body.daylight .sheet-title { font-size: 1.55rem; letter-spacing: -0.012em; text-wrap: balance; }
+    body.daylight .sheet > p { font-size: 0.98rem; line-height: 1.6; color: #476073; }
+
+    /* --- projects: a row you swipe ------------------------------
+       Each card is most of the screen wide and the next one shows
+       at the edge, so the row says it goes on. It runs to the
+       screen edges and stops on each card. */
+    body.daylight .project-grid {
+        display: grid;
+        grid-template-columns: none;
+        grid-auto-flow: column;
+        grid-auto-columns: min(78%, 19rem);
+        gap: 0.75rem;
+        margin: 0 calc(-1 * var(--day-gutter));
+        padding: 0.35rem var(--day-gutter) 0.9rem;
+        overflow-x: auto;
+        overscroll-behavior-x: contain;
+        scroll-snap-type: x mandatory;
+        scroll-padding-inline: var(--day-gutter);
+        scrollbar-width: none;
+        -webkit-overflow-scrolling: touch;
+    }
+    body.daylight .project-grid::-webkit-scrollbar { display: none; }
+    body.daylight .project-grid-item { scroll-snap-align: start; }
+    body.daylight .project-card {
+        min-height: 9.5rem; padding: 1.1rem 1.1rem 1rem; border-radius: 16px;
+        box-shadow: 0 1px 2px rgba(34, 61, 79, 0.05), 0 14px 28px -20px rgba(34, 61, 79, 0.4);
+    }
+    body.daylight .project-card-title { font-size: 1.06rem; line-height: 1.3; hyphens: manual; }
+    body.daylight .project-card-foot { font-size: 0.74rem; }
+    body.daylight .project-card-kicker { font-size: 0.68rem; }
+
+    /* The row's place: a short track under it, filled as you go. */
+    .m-rail { align-items: center; gap: 0.75rem; margin-top: 0.15rem; font-family: var(--ui); font-size: 0.72rem; font-variant-numeric: tabular-nums; color: #6a8291; }
+    .m-rail-track { position: relative; flex: 1; height: 3px; border-radius: 3px; background: rgba(37, 70, 80, 0.12); overflow: hidden; }
+    .m-rail-fill { position: absolute; inset: 0 auto 0 0; width: var(--m-span, 30%); border-radius: 3px; background: var(--chalk-blue); transform: translateX(var(--m-at, 0%)); }
+
+    /* --- lecture notes: chips ---------------------------------- */
+    body.daylight ul.resource-list { display: flex; flex-wrap: wrap; gap: 0.5rem; column-count: auto; margin-top: 1rem; }
+    body.daylight ul.resource-list li { padding: 0; border: 0; margin: 0; }
+    body.daylight ul.resource-list li::before { display: none; }
+    body.daylight ul.resource-list li:last-child { border: 0; }
+    body.daylight ul.resource-list li a {
+        display: inline-flex; align-items: center; gap: 0.4rem;
+        min-height: 2.6rem; margin: 0; padding: 0 0.95rem;
+        border: 1px solid #d5e0e7; border-radius: 999px;
+        background: rgba(255, 255, 255, 0.78);
+        font-size: 0.9rem; line-height: 1.2; color: #24476a; text-decoration: none;
+        box-shadow: 0 1px 2px rgba(34, 61, 79, 0.04);
+        transition: transform 120ms ease, background-color 160ms ease;
+    }
+    body.daylight ul.resource-list li a::after { content: '↗'; font-size: 0.78rem; color: var(--chalk-blue); }
+    body.daylight ul.resource-list li a:active { transform: scale(0.96); background: #eef3fb; }
+
+    /* --- long records, folded ----------------------------------
+       The module lists and the literature list show their first
+       entries and a button for the rest (mobile.js). */
+    .m-fold[data-m-folded="true"] > .m-extra { display: none !important; }
+    .m-more {
+        align-items: center; justify-content: center; gap: 0.45rem;
+        width: 100%; min-height: 2.9rem; margin: 0.6rem 0 0; padding: 0 1rem;
+        border: 1px solid #d5e0e7; border-radius: 12px;
+        background: rgba(255, 255, 255, 0.72); color: var(--chalk-blue);
+        font-family: var(--ui); font-size: 0.84rem; font-weight: 600; cursor: pointer;
+        transition: transform 120ms ease, background-color 160ms ease;
+    }
+    .m-more:active { transform: scale(0.98); background: #eef3fb; }
+    .m-more svg { transition: transform 260ms cubic-bezier(0.32, 0.72, 0, 1); }
+    .m-more[aria-expanded="true"] svg { transform: rotate(180deg); }
+
+    body.daylight .academic-category { margin-bottom: 2rem; }
+    body.daylight .academic-category h3 { margin-bottom: 0.55rem; }
+    body.daylight .academic-list-container li { font-size: 0.93rem; margin-bottom: 0.45rem; }
+
+    body.daylight .module-btn { min-height: 3.25rem; font-size: 0.97rem; }
+    body.daylight .module-btn:active { background: rgba(40, 94, 199, 0.05); }
+
+    /* --- the closing line -------------------------------------- */
+    body.daylight .colophon { padding-bottom: calc(2rem + env(safe-area-inset-bottom, 0px)); }
+
+    /* --- Thinking in Measures: the opening is shorter ---------- */
+    body.reading.daylight .masthead { padding-bottom: 1.5rem; }
+    body.reading.daylight .reading-sketch { display: none; }
+    body.reading.daylight .masthead-name { font-size: clamp(2.3rem, 10.5vw, 3rem); }
+    body.reading.daylight .reading-jumps a {
+        display: inline-flex; align-items: center; min-height: 2.75rem;
+    }
+
+    /* --- windows: sheets with a handle ------------------------- */
+    dialog.note-window { padding-bottom: env(safe-area-inset-bottom, 0px); }
+    dialog.note-window .note-window-bar { touch-action: none; cursor: grab; -webkit-user-select: none; user-select: none; }
+    dialog.note-window .note-window-bar::before {
+        content: ''; position: absolute; top: 0.4rem; left: 50%;
+        width: 2.4rem; height: 0.3rem; margin-left: -1.2rem;
+        border-radius: 999px; background: rgba(37, 70, 80, 0.22);
+    }
+    dialog.note-window.is-dragging { transition: none !important; }
+    dialog.note-window.is-dragging::backdrop { transition: none; }
+}
+
+@media (max-width: 760px) and (prefers-reduced-motion: reduce) {
+    body.daylight .index,
+    body.daylight .index-link,
+    .m-more svg { transition: none; }
+    body.daylight .index.is-tucked { transform: none; }
+}
+
+@media (max-width: 760px) and (prefers-reduced-transparency: reduce) {
+    body.daylight .index { background: #f8faf6; -webkit-backdrop-filter: none; backdrop-filter: none; }
+}
