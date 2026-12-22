@@ -17,3 +17,13 @@ scrollcraft/builds/*/review/
 scrollcraft/builds/*/originals/
 scrollcraft/builds/*/qa/**/*.png
 scrollcraft/builds/*/generation-audit.json
+
+# 3D avatar: heavy sources and scratch stay local; scripts and the web export are tracked.
+blender/avatar/src/
+blender/avatar/work/
+blender/avatar/review/
+
+# The detailed avatar master is kept locally (large, and anything pushed is publicly served).
+blender/avatar/detailed/
+blender/avatar/verification/shots/
+__pycache__/

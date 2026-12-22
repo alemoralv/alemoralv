@@ -49,6 +49,7 @@
     <link rel="stylesheet" href="finish.css">
     <link rel="stylesheet" href="window.css">
     <link rel="stylesheet" href="mobile.css">
+    <link rel="stylesheet" href="avatar.css?v=20261222f">
     <noscript>
         <style>
             body.daylight .module-references { grid-template-rows: 1fr; }
@@ -65,7 +66,16 @@
         setTimeout(function () {
             if (!window.__chalkBooted) document.documentElement.classList.remove('js');
         }, 3000);
+
+        /* Also before first paint, because it sets the length of the page:
+           whether the opening is held while the portrait is made. avatar.js
+           takes it back if the portrait cannot be shown. */
+        (function (root, saver) {
+            if (!window.WebGL2RenderingContext || !HTMLScriptElement.supports || !HTMLScriptElement.supports('importmap') || (saver && saver.saveData)) return;
+            root.classList.add(matchMedia('(prefers-reduced-motion: reduce)').matches ? 'avatar-calm' : 'avatar-scrub');
+        })(document.documentElement, navigator.connection);
     </script>
+    <script type="importmap">{"imports":{"three":"./vendor/three/three.module.js"}}</script>
 
 </head>
 
@@ -103,7 +113,9 @@
         <div class="stochastic-layer stochastic-margin-particles" data-depth="-0.42"><img src="assets/stochastic/stochastic-particles.svg" alt="" width="1200" height="800"></div>
     </div>
 
-    <header class="masthead" id="home" data-sc-act="flow">
+    <!-- The opening and the distance it is held for while the portrait is made (avatar.css). -->
+    <div class="hero-run" id="home" data-avatar-run>
+    <header class="masthead" data-sc-act="flow">
 
         <div class="stochastic-hero-world" aria-hidden="true">
             <div class="stochastic-layer stochastic-layer--art" data-depth="-0.045">
@@ -157,8 +169,12 @@
                 <!-- The portrait remains independent of the background and mathematical layers. -->
                 <div class="masthead-lane">
                 <figure class="masthead-plate">
-                    <div class="portrait-mat">
-                    <img src="whiteboard.png" alt="Alejandro Morera Alvarez teaching mathematics at a whiteboard" width="800" height="800" loading="eager" decoding="async">
+                    <!-- The live 3D portrait (avatar.js). The image is the finished figure, for when it cannot run. -->
+                    <div class="avatar-stage" data-avatar-stage>
+                    <picture>
+                        <source media="(max-width: 760px)" srcset="assets/avatar/poster-phone.webp">
+                        <img class="avatar-still" src="assets/avatar/poster.webp" alt="3D portrait of Alejandro Morera Alvarez" width="1070" height="1382" loading="lazy" decoding="async">
+                    </picture>
                     </div>
                     <figcaption>
                         <a href="pdfs/MT_MoreraAlvarez.pdf" class="boxed" target="_blank" rel="noopener noreferrer">Master's Thesis</a>
@@ -170,6 +186,7 @@
             </div>
         </div>
     </header>
+    </div>
 
     <div class="region">
 
@@ -1212,6 +1229,7 @@
     <script src="mosaic.js" defer></script>
     <script src="projects.js" defer></script>
     <script src="mobile.js" defer></script>
+    <script type="module" src="avatar.js?v=20261222f" onerror="document.documentElement.classList.remove('avatar-scrub', 'avatar-calm')"></script>
 
 </body>
 

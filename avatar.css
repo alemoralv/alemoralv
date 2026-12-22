@@ -1,0 +1,123 @@
+/* ==============================================================
+   avatar.css: the live portrait in the opening (index.html only)
+
+   He stands in the page, with no frame and no panel: a canvas with
+   nothing behind it, a little light behind him, and the two buttons
+   under his feet. The stage has its size before anything loads, so
+   nothing moves when he arrives.
+
+   html.avatar-scrub  the opening is held while he is made
+   html.avatar-calm   reduced motion: he is simply there
+   neither            a still image
+   ============================================================== */
+
+:root {
+    --avatar-nav: 69px;             /* measured by avatar.js; these are the values it finds */
+    --avatar-rest: var(--avatar-nav);
+    --avatar-pin: 76vh;
+    --avatar-pin: 76svh;
+}
+@media (max-width: 1100px) { :root { --avatar-nav: 107px; } }
+
+body.daylight .avatar-stage {
+    --avatar-shadow: #2f4a55;
+    --avatar-bleed: clamp(2.25rem, 3.9vw, 3.5rem);   /* room for a gesture, short of the text beside him */
+    position: relative;
+    width: 100%;
+    height: clamp(25rem, calc(100vh - var(--avatar-nav) - 8.75rem), 54rem);
+    height: clamp(25rem, calc(100svh - var(--avatar-nav) - 8.75rem), 54rem);
+    touch-action: pan-y;
+    -webkit-user-select: none;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+    border-radius: 6px;
+}
+body.daylight .avatar-stage.is-live { cursor: grab; }
+body.daylight .avatar-stage.is-turning { cursor: grabbing; }
+body.daylight .avatar-stage:focus { outline: none; }
+body.daylight .avatar-stage:focus-visible { outline: 3px solid var(--chalk-blue); outline-offset: -3px; }
+
+/* The light he stands in: the paper of the page, brighter behind him, with no edge. */
+body.daylight .avatar-stage::before {
+    content: '';
+    position: absolute;
+    inset: -4% -22% -3%;
+    z-index: -1;
+    pointer-events: none;
+    background: radial-gradient(50% 50% at 50% 48%, rgba(251, 252, 249, 0.96) 0%, rgba(250, 252, 248, 0.86) 38%, rgba(249, 251, 247, 0.42) 70%, rgba(248, 250, 246, 0) 100%);
+}
+
+body.daylight .avatar-canvas {
+    position: absolute;
+    inset: 0 calc(-1 * var(--avatar-bleed));
+    display: block;
+    width: calc(100% + 2 * var(--avatar-bleed));
+    max-width: none;
+    height: 100%;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 700ms cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+body.daylight .avatar-stage.is-live .avatar-canvas { opacity: 1; }
+
+/* The still is captured from the live view (blender/avatar/verification/
+   make_poster.mjs) in a wide frame with clear sides, so filling the canvas's own
+   box by height puts him exactly where he will stand. While he is still to be
+   made there is nothing to show: the page waits for the first dust. */
+body.daylight .avatar-stage .avatar-still {
+    position: absolute;
+    inset: 0 calc(-1 * var(--avatar-bleed));
+    width: calc(100% + 2 * var(--avatar-bleed));
+    max-width: none;
+    height: 100%;
+    object-fit: cover;
+    border: 0;
+    filter: none;
+    pointer-events: none;
+    transition: opacity 700ms cubic-bezier(0.2, 0.7, 0.2, 1), visibility 0s;
+}
+.avatar-scrub body.daylight .avatar-stage:not(.is-made) .avatar-still { display: none; }
+body.daylight .avatar-stage.is-live .avatar-still { opacity: 0; visibility: hidden; transition-delay: 0s, 700ms; }
+
+@media (min-width: 761px) {
+    /* The opening fills the screen under the index, so that the page below
+       arrives exactly as he leaves. */
+    body.daylight.stochastic:not(.reading) .masthead {
+        display: grid;
+        align-items: center;
+        min-height: calc(100vh - var(--avatar-nav));
+        min-height: calc(100svh - var(--avatar-nav));
+        padding-block: 0.75rem 2.25rem;
+    }
+    body.daylight:not(.reading) .masthead-inner { width: 100%; padding-top: 0; }
+    body.daylight:not(.reading) .masthead-cols { align-items: center; }
+    body.daylight:not(.reading) .masthead-plate { margin: 0; max-width: 27rem; }
+    body.daylight:not(.reading) .masthead-plate figcaption { margin-top: 0.9rem; }
+
+    /* The soft paper under About Me started high enough to pale the two buttons. */
+    body.daylight.stochastic:not(.reading) #about.sheet::after { top: 0.25rem; }
+
+    .avatar-scrub body.daylight.stochastic:not(.reading) .masthead { position: sticky; top: var(--avatar-rest); }
+    .avatar-scrub [data-avatar-run]::after { content: ''; display: block; height: var(--avatar-pin); }
+}
+
+/* A portrait tablet has height to spare and a narrow lane: keep him in proportion. */
+@media (min-width: 761px) and (max-width: 1100px) and (min-height: 900px) {
+    body.daylight .avatar-stage { height: clamp(25rem, 78vw, 46rem); }
+}
+
+@media (max-width: 760px) {
+    body.daylight .avatar-stage { --avatar-bleed: 1.6rem; height: clamp(24rem, 122vw, 34rem); }
+    body.daylight .masthead-plate:has(.avatar-stage) { margin-top: 0; }
+    body.daylight .masthead-plate:has(.avatar-stage) figcaption { margin-top: 0.9rem; }
+}
+
+@media print {
+    .avatar-scrub [data-avatar-run]::after { display: none; }
+    .avatar-scrub body.daylight.stochastic:not(.reading) .masthead { position: relative; }
+    body.daylight .avatar-canvas { display: none !important; }
+    body.daylight .avatar-stage .avatar-still { display: block !important; opacity: 1 !important; visibility: visible !important; }
+}
+@media (prefers-reduced-motion: reduce) {
+    body.daylight .avatar-canvas, body.daylight .avatar-stage .avatar-still { transition: none; }
+}

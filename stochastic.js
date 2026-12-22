@@ -43,7 +43,10 @@
     worlds.forEach(function (world) {
       if (world.global) return;
       var bounds = world.host.getBoundingClientRect();
-      world.top = bounds.top + scrollY;
+      // The homepage opening is held still for a while (avatar.css), so its own
+      // top moves; the wrapper around it does not.
+      var run = world.host.closest('[data-avatar-run]');
+      world.top = (run ? run.getBoundingClientRect().top : bounds.top) + scrollY;
       world.height = bounds.height;
     });
     schedule();
@@ -55,7 +58,7 @@
     world.host.addEventListener('pointermove', function (event) {
       if (reduced.matches || !fine.matches || event.pointerType === 'touch') return;
       world.x = event.clientX / innerWidth - .5;
-      world.y = Math.max(-.5, Math.min(.5, (event.clientY + scrollY - world.top) / world.height - .5));
+      world.y = Math.max(-.5, Math.min(.5, (event.clientY - world.host.getBoundingClientRect().top) / world.height - .5));
       schedule();
     }, { passive: true });
     world.host.addEventListener('pointerleave', function () { world.x = world.y = 0; schedule(); });

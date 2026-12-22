@@ -1,0 +1,862 @@
+{
+ "date": "2026-12-22T23:42:20.973Z",
+ "site": "http://127.0.0.1:4520/",
+ "checks": [
+  {
+   "name": "1440x900 nothing moves when he arrives",
+   "ok": true,
+   "detail": "layout shift 0"
+  },
+  {
+   "name": "1440x900 canvas never meets text, links or buttons",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "1440x900 canvas stays inside the opening",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "1440x900 stage and buttons fit under the nav",
+   "ok": true,
+   "detail": {
+    "stage": [
+     423,
+     691
+    ],
+    "captionBottom": 848
+   }
+  },
+  {
+   "name": "1440x900 he is not drawn over About Me",
+   "ok": true,
+   "detail": {
+    "canvasBottom": 322,
+    "aboutTop": 450
+   }
+  },
+  {
+   "name": "1440x900 he is dust again before the stage has left",
+   "ok": true,
+   "detail": {
+    "scroll": 1140,
+    "stageLeft": 264,
+    "withAboutHalfUp": 1
+   }
+  },
+  {
+   "name": "1440x900 scrolling back un-makes him",
+   "ok": true,
+   "detail": {
+    "half": 0.5,
+    "top": 0
+   }
+  },
+  {
+   "name": "1440x900 only the points are downloaded",
+   "ok": true,
+   "detail": "stochastic-desktop.webp, alex-points.glb"
+  },
+  {
+   "name": "1440x900 no console errors",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "1024x768 nothing moves when he arrives",
+   "ok": true,
+   "detail": "layout shift 0"
+  },
+  {
+   "name": "1024x768 canvas never meets text, links or buttons",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "1024x768 canvas stays inside the opening",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "1024x768 stage and buttons fit under the nav",
+   "ok": true,
+   "detail": {
+    "stage": [
+     377,
+     521
+    ],
+    "captionBottom": 717
+   }
+  },
+  {
+   "name": "1024x768 he is not drawn over About Me",
+   "ok": true,
+   "detail": {
+    "canvasBottom": 256,
+    "aboutTop": 384
+   }
+  },
+  {
+   "name": "1024x768 he is dust again before the stage has left",
+   "ok": true,
+   "detail": {
+    "scroll": 935,
+    "stageLeft": 198,
+    "withAboutHalfUp": 1
+   }
+  },
+  {
+   "name": "1024x768 scrolling back un-makes him",
+   "ok": true,
+   "detail": {
+    "half": 0.5,
+    "top": 0
+   }
+  },
+  {
+   "name": "1024x768 only the points are downloaded",
+   "ok": true,
+   "detail": "stochastic-desktop.webp, alex-points.glb"
+  },
+  {
+   "name": "1024x768 no console errors",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "1920x1080 nothing moves when he arrives",
+   "ok": true,
+   "detail": "layout shift 0"
+  },
+  {
+   "name": "1920x1080 canvas never meets text, links or buttons",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "1920x1080 canvas stays inside the opening",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "1920x1080 stage and buttons fit under the nav",
+   "ok": true,
+   "detail": {
+    "stage": [
+     415,
+     864
+    ],
+    "captionBottom": 1025
+   }
+  },
+  {
+   "name": "1920x1080 he is not drawn over About Me",
+   "ok": true,
+   "detail": {
+    "canvasBottom": 408,
+    "aboutTop": 540
+   }
+  },
+  {
+   "name": "1920x1080 he is dust again before the stage has left",
+   "ok": true,
+   "detail": {
+    "scroll": 1388,
+    "stageLeft": 329,
+    "withAboutHalfUp": 0.98
+   }
+  },
+  {
+   "name": "1920x1080 scrolling back un-makes him",
+   "ok": true,
+   "detail": {
+    "half": 0.5,
+    "top": 0
+   }
+  },
+  {
+   "name": "1920x1080 only the points are downloaded",
+   "ok": true,
+   "detail": "stochastic-desktop.webp, alex-points.glb"
+  },
+  {
+   "name": "1920x1080 no console errors",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "390x844 nothing moves when he arrives",
+   "ok": true,
+   "detail": "layout shift 0"
+  },
+  {
+   "name": "390x844 canvas never meets text, links or buttons",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "390x844 canvas stays inside the opening",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "390x844 stage and buttons fit under the nav",
+   "ok": true,
+   "detail": {
+    "stage": [
+     333,
+     476
+    ],
+    "captionBottom": 1230
+   }
+  },
+  {
+   "name": "390x844 he is not drawn over About Me",
+   "ok": true,
+   "detail": {
+    "canvasBottom": 304,
+    "aboutTop": 422
+   }
+  },
+  {
+   "name": "390x844 he is dust again before the stage has left",
+   "ok": true,
+   "detail": {
+    "scroll": 888,
+    "stageLeft": 182,
+    "withAboutHalfUp": 0.9
+   }
+  },
+  {
+   "name": "390x844 scrolling back un-makes him",
+   "ok": true,
+   "detail": {
+    "half": 0.5,
+    "top": 0
+   }
+  },
+  {
+   "name": "390x844 only the points are downloaded",
+   "ok": true,
+   "detail": "stochastic-mobile.webp, alex-points.glb"
+  },
+  {
+   "name": "390x844 no console errors",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "800x1100 nothing moves when he arrives",
+   "ok": true,
+   "detail": "layout shift 0"
+  },
+  {
+   "name": "800x1100 canvas never meets text, links or buttons",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "800x1100 canvas stays inside the opening",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "800x1100 stage and buttons fit under the nav",
+   "ok": true,
+   "detail": {
+    "stage": [
+     290,
+     624
+    ],
+    "captionBottom": 934
+   }
+  },
+  {
+   "name": "800x1100 he is not drawn over About Me",
+   "ok": true,
+   "detail": {
+    "canvasBottom": 308,
+    "aboutTop": 550
+   }
+  },
+  {
+   "name": "800x1100 he is dust again before the stage has left",
+   "ok": true,
+   "detail": {
+    "scroll": 1366,
+    "stageLeft": 236,
+    "withAboutHalfUp": 1
+   }
+  },
+  {
+   "name": "800x1100 scrolling back un-makes him",
+   "ok": true,
+   "detail": {
+    "half": 0.5,
+    "top": 0
+   }
+  },
+  {
+   "name": "800x1100 only the points are downloaded",
+   "ok": true,
+   "detail": "stochastic-desktop.webp, alex-points.glb"
+  },
+  {
+   "name": "800x1100 no console errors",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "1366x640 nothing moves when he arrives",
+   "ok": true,
+   "detail": "layout shift 0"
+  },
+  {
+   "name": "1366x640 canvas never meets text, links or buttons",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "1366x640 canvas stays inside the opening",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "1366x640 stage and buttons fit under the nav",
+   "ok": true,
+   "detail": {
+    "stage": [
+     427,
+     431
+    ],
+    "captionBottom": 588
+   }
+  },
+  {
+   "name": "1366x640 he is not drawn over About Me",
+   "ok": true,
+   "detail": {
+    "canvasBottom": 192,
+    "aboutTop": 320
+   }
+  },
+  {
+   "name": "1366x640 he is dust again before the stage has left",
+   "ok": true,
+   "detail": {
+    "scroll": 782,
+    "stageLeft": 163,
+    "withAboutHalfUp": 1
+   }
+  },
+  {
+   "name": "1366x640 scrolling back un-makes him",
+   "ok": true,
+   "detail": {
+    "half": 0.5,
+    "top": 0
+   }
+  },
+  {
+   "name": "1366x640 only the points are downloaded",
+   "ok": true,
+   "detail": "stochastic-desktop.webp, alex-points.glb"
+  },
+  {
+   "name": "1366x640 no console errors",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "#about lands",
+   "ok": true,
+   "detail": {
+    "top": 112,
+    "want": 112,
+    "nav": 69
+   }
+  },
+  {
+   "name": "#projects lands",
+   "ok": true,
+   "detail": {
+    "top": 112,
+    "want": 112,
+    "nav": 69
+   }
+  },
+  {
+   "name": "#notes lands",
+   "ok": true,
+   "detail": {
+    "top": 112,
+    "want": 112,
+    "nav": 69
+   }
+  },
+  {
+   "name": "#academic-background lands",
+   "ok": true,
+   "detail": {
+    "top": 112,
+    "want": 112,
+    "nav": 69
+   }
+  },
+  {
+   "name": "#modules lands",
+   "ok": true,
+   "detail": {
+    "top": 112,
+    "want": 112,
+    "nav": 69
+   }
+  },
+  {
+   "name": "#home returns to the top",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "200-step scroll storm leaves the renderer alive",
+   "ok": true,
+   "detail": {
+    "build": 1,
+    "frames": 25
+   }
+  },
+  {
+   "name": "a lost context recovers, with the finished still in between",
+   "ok": true,
+   "detail": {
+    "gap": {
+     "still": "block",
+     "live": false
+    },
+    "build": 1
+   }
+  },
+  {
+   "name": "nothing is drawn while he is off screen",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "nothing is drawn in a hidden tab, and it resumes",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "reload part-way down shows him made to that point",
+   "ok": true,
+   "detail": {
+    "y": 640,
+    "build": 1
+   }
+  },
+  {
+   "name": "no console errors in this run",
+   "ok": true,
+   "detail": "warning: Portrait: the graphics context was lost"
+  },
+  {
+   "name": "his head follows the pointer",
+   "ok": true,
+   "detail": {
+    "left": [
+     -0.95,
+     -0.05
+    ],
+    "right": [
+     0.72,
+     0.73
+    ]
+   }
+  },
+  {
+   "name": "the pointer parts the points, and they close again under it",
+   "ok": true,
+   "detail": {
+    "moving": 0.96,
+    "resting": 0
+   }
+  },
+  {
+   "name": "and eases back when it leaves",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "dragging turns him, he coasts, then faces front again",
+   "ok": true,
+   "detail": {
+    "drag": 1.15,
+    "released": 1.4,
+    "coast": 2.74,
+    "home": 0
+   }
+  },
+  {
+   "name": "each click plays the next gesture",
+   "ok": true,
+   "detail": "Talk_with_Right_Hand_Open, Talk_with_Hands_Open, Listening_Gesture"
+  },
+  {
+   "name": "and he returns to the idle",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "Tab reaches him with a visible ring",
+   "ok": true,
+   "detail": {
+    "stage": true,
+    "outline": "solid 3px",
+    "name": "Alejandro Morera Alvarez, 3D portrait"
+   }
+  },
+  {
+   "name": "arrows turn him; Enter and Space play a gesture without scrolling",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "the canvas is not a tab stop",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "phone: a tap plays a gesture",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "phone: a vertical swipe on him scrolls the page and does nothing else",
+   "ok": true,
+   "detail": {
+    "onHim": 105,
+    "onText": 105
+   }
+  },
+  {
+   "name": "phone: a sideways swipe turns him",
+   "ok": true,
+   "detail": {
+    "turn": 1.01
+   }
+  },
+  {
+   "name": "phone: and disturbs the points under the finger",
+   "ok": true,
+   "detail": {
+    "stir": 0.24
+   }
+  },
+  {
+   "name": "1440x900 frame time while scrubbing",
+   "ok": true,
+   "detail": {
+    "median": 16.7,
+    "p95": 16.8,
+    "worst": 17,
+    "frames": 241
+   }
+  },
+  {
+   "name": "390x844 frame time while scrubbing",
+   "ok": true,
+   "detail": {
+    "median": 16.7,
+    "p95": 16.8,
+    "worst": 17.2,
+    "frames": 241
+   }
+  },
+  {
+   "name": "reduced motion: complete, still, not held",
+   "ok": true,
+   "detail": {
+    "frames": 0,
+    "pin": 0
+   }
+  },
+  {
+   "name": "reduced motion: he still answers a click",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "reduced motion: no console errors",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "1440px without WebGL: the poster",
+   "ok": true,
+   "detail": {
+    "shown": true,
+    "file": "poster.webp",
+    "canvas": 0,
+    "pin": 0,
+    "focusable": false
+   }
+  },
+  {
+   "name": "390px without WebGL: the poster",
+   "ok": true,
+   "detail": {
+    "shown": true,
+    "file": "poster-phone.webp",
+    "canvas": 0,
+    "pin": 0,
+    "focusable": false
+   }
+  },
+  {
+   "name": "model fails to load: the poster, and the reader keeps their place",
+   "ok": true,
+   "detail": {
+    "shown": true,
+    "file": "poster.webp",
+    "canvas": 0,
+    "pin": 0,
+    "focusable": false,
+    "moved": 0
+   }
+  },
+  {
+   "name": "without script: the poster",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "thinking-in-measures.html is untouched",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "arriving from another page at index.html#about lands",
+   "ok": true,
+   "detail": [
+    112,
+    112
+   ]
+  }
+ ],
+ "layout": {
+  "1440x900": {
+   "nav": 69,
+   "hero": 831,
+   "pin": 684,
+   "stage": [
+    422.84375,
+    691
+   ],
+   "canvas": [
+    534.84375,
+    691
+   ],
+   "stageTop": 96.796875,
+   "aboutTop": 1600,
+   "page": 4818,
+   "scroll": {
+    "start": 22,
+    "b25": 153,
+    "b50": 284,
+    "b75": 416,
+    "built": 547,
+    "pushed": 684
+   },
+   "shares": [
+    "0:0/0/0 86290",
+    "25:0.25/0/0 86290",
+    "50:0.5/0/0 86290",
+    "75:0.75/0/0 86290",
+    "100:1/0.37/0 106271",
+    "pushed:1/1/0 197665",
+    "released:1/1/0.86 197665"
+   ]
+  },
+  "1024x768": {
+   "nav": 107.390625,
+   "hero": 661,
+   "pin": 583.671875,
+   "stage": [
+    376.515625,
+    521
+   ],
+   "canvas": [
+    456.375,
+    521
+   ],
+   "stageTop": 135.1875,
+   "aboutTop": 1368.0625,
+   "page": 4995,
+   "scroll": {
+    "start": 19,
+    "b25": 131,
+    "b50": 243,
+    "b75": 356,
+    "built": 468,
+    "pushed": 585
+   },
+   "shares": [
+    "0:0/0/0 60037",
+    "25:0.25/0/0 60037",
+    "50:0.5/0/0 60037",
+    "75:0.75/0/0 60037",
+    "100:1/0.38/0 86290",
+    "pushed:1/1/0 196257",
+    "released:1/1/0.99 196257"
+   ]
+  },
+  "1920x1080": {
+   "nav": 69,
+   "hero": 1011,
+   "pin": 820.796875,
+   "stage": [
+    415.0625,
+    864
+   ],
+   "canvas": [
+    527.0625,
+    864
+   ],
+   "stageTop": 100.296875,
+   "aboutTop": 1916.796875,
+   "page": 5135,
+   "scroll": {
+    "start": 26,
+    "b25": 183,
+    "b50": 341,
+    "b75": 499,
+    "built": 657,
+    "pushed": 821
+   },
+   "shares": [
+    "0:0/0/0 101597",
+    "25:0.25/0/0 101597",
+    "50:0.5/0/0 101597",
+    "75:0.75/0/0 101597",
+    "100:1/0.38/0 134234",
+    "pushed:1/1/0 197665",
+    "released:1/1/0.82 197665"
+   ]
+  },
+  "390x844": {
+   "nav": 99.375,
+   "hero": 1186.90625,
+   "pin": 0,
+   "stage": [
+    333.203125,
+    475.796875
+   ],
+   "canvas": [
+    384.390625,
+    475.796875
+   ],
+   "stageTop": 692.09375,
+   "aboutTop": 1286.28125,
+   "page": 4753,
+   "scroll": {
+    "start": 135,
+    "b25": 227,
+    "b50": 321,
+    "b75": 414,
+    "built": 507,
+    "pushed": 580
+   },
+   "shares": [
+    "0:0/0/0 55497",
+    "25:0.25/0/0 55497",
+    "50:0.5/0/0 55497",
+    "75:0.75/0/0 55497",
+    "100:1/0.43/0 86161",
+    "pushed:1/1/0 190532",
+    "released:1/1/1 190532"
+   ]
+  },
+  "800x1100": {
+   "nav": 107.390625,
+   "hero": 993,
+   "pin": 836,
+   "stage": [
+    289.703125,
+    624
+   ],
+   "canvas": [
+    361.703125,
+    624
+   ],
+   "stageTop": 249.6875,
+   "aboutTop": 1952.390625,
+   "page": 6115,
+   "scroll": {
+    "start": 27,
+    "b25": 187,
+    "b50": 348,
+    "b75": 509,
+    "built": 669,
+    "pushed": 837
+   },
+   "shares": [
+    "0:0/0/0 80122",
+    "25:0.25/0/0 80122",
+    "50:0.5/0/0 80122",
+    "75:0.75/0/0 80122",
+    "100:1/0.37/0 101453",
+    "pushed:1/1/0 176163",
+    "released:1/1/0.9 176163"
+   ]
+  },
+  "1366x640": {
+   "nav": 69,
+   "hero": 571,
+   "pin": 486.390625,
+   "stage": [
+    427.359375,
+    431
+   ],
+   "canvas": [
+    533.90625,
+    431
+   ],
+   "stageTop": 96.796875,
+   "aboutTop": 1142.390625,
+   "page": 4320,
+   "scroll": {
+    "start": 16,
+    "b25": 109,
+    "b50": 202,
+    "b75": 296,
+    "built": 389,
+    "pushed": 486
+   },
+   "shares": [
+    "0:0/0/0 47179",
+    "25:0.25/0/0 47179",
+    "50:0.5/0/0 47179",
+    "75:0.75/0/0 47179",
+    "100:1/0.38/0 69498",
+    "pushed:1/1/0 183424",
+    "released:1/1/0.97 183424"
+   ]
+  }
+ },
+ "frames": {
+  "1440x900": {
+   "median": 16.7,
+   "p95": 16.8,
+   "worst": 17,
+   "frames": 241
+  },
+  "390x844": {
+   "median": 16.7,
+   "p95": 16.8,
+   "worst": 17.2,
+   "frames": 241
+  }
+ },
+ "failed": 0
+}
