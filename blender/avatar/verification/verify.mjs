@@ -17,6 +17,7 @@ const report = { date: new Date().toISOString(), site, checks: [], layout: {}, f
 let failed = 0;
 const check = (name, ok, detail = '') => { report.checks.push({ name, ok: Boolean(ok), detail }); if (!ok) failed++; console.log((ok ? 'ok    ' : 'FAIL  ') + name + (detail !== '' ? '  ' + (typeof detail === 'string' ? detail : JSON.stringify(detail)) : '')); };
 const round = (v, n = 2) => +v.toFixed(n);
+const BUILT = 560;                                            // 1440 x 900: he is whole and the opening is still held
 
 const noise = /X4122|GL Driver Message|GPU stall/;            // driver chatter, not the page
 async function open(browser, { width, height, ...more }, setup) {
@@ -50,7 +51,7 @@ const touching = page => page.evaluate(() => {
   }
   return [...new Set(out)];
 });
-/* The scroll position at which the page asks for a given share of the build or push. */
+/* The scroll position at which the page asks for a given share of the build (0) or of his leaving (1). */
 async function find(page, index, target, high) {
   let a = 0, b = high;
   for (let i = 0; i < 14; i++) { const m = (a + b) / 2; await scroll(page, m); ((await probe(page)).want[index] < target) ? a = m : b = m; }
@@ -72,13 +73,13 @@ for (const [width, height] of [[1440, 900], [1024, 768], [1920, 1080], [390, 844
 
   const top = await boxes(page), limit = top.run.h + 200;
   const at = {};
-  for (const [name, index, target] of [['start', 0, 0.002], ['b25', 0, 0.25], ['b50', 0, 0.5], ['b75', 0, 0.75], ['built', 0, 0.999], ['pushed', 1, 0.999]]) at[name] = await find(page, index, target, limit);
-  const list = [['0', 0], ['25', at.b25], ['50', at.b50], ['75', at.b75], ['100', at.built], ['pushed', at.pushed], ['released', at.pushed + Math.round(height * 0.45)]];
+  for (const [name, index, target] of [['start', 0, 0.002], ['b25', 0, 0.25], ['b50', 0, 0.5], ['b75', 0, 0.75], ['built', 0, 0.999]]) at[name] = await find(page, index, target, limit);
+  const list = [['0', 0], ['25', at.b25], ['50', at.b50], ['75', at.b75], ['100', at.built], ['released', at.built + Math.round(height * 0.45)]];
   const inside = [], hits = [], shares = [];
   for (const [name, y] of list) {
     await scroll(page, y); await page.waitForTimeout(1100);
     const b = await boxes(page), p = await probe(page);
-    shares.push(name + ':' + round(p.build) + '/' + round(p.push) + '/' + round(p.leave) + ' ' + p.drawn);
+    shares.push(name + ':' + round(p.build) + '/' + round(p.leave) + ' ' + p.drawn);
     hits.push(...(await touching(page)).map(h => name + ' ' + h));
     inside.push(b.canvas.t >= b.hero.t - 0.5 && b.canvas.b <= b.hero.b + 0.5 && b.canvas.b <= b.about.t && b.sideways <= 0);
     if (keep) await page.screenshot({ path: path.join(shots, `${width}-${name}.png`) });
@@ -94,7 +95,7 @@ for (const [width, height] of [[1440, 900], [1024, 768], [1920, 1080], [390, 844
   await page.waitForTimeout(500);
   const mid = await boxes(page), dust = await probe(page);
   check(size + ' he is not drawn over About Me', mid.canvas.b <= mid.about.t, { canvasBottom: round(mid.canvas.b, 0), aboutTop: round(mid.about.t, 0) });
-  const last = await find(page, 2, 0.999, limit + height), gone = await boxes(page);
+  const last = await find(page, 1, 0.999, limit + height), gone = await boxes(page);
   check(size + ' he is dust again before the stage has left', gone.stage.b > gone.nav.b, { scroll: last, stageLeft: round(gone.stage.b - gone.nav.b, 0), withAboutHalfUp: round(dust.leave) });
 
   // The way back: the same height on the page gives the same figure.
@@ -126,7 +127,7 @@ for (const [width, height] of [[1440, 900], [1024, 768], [1920, 1080], [390, 844
 
   const far = await page.evaluate(() => document.documentElement.scrollHeight - innerHeight);
   for (let i = 0; i < 200; i++) await page.evaluate(y => scrollTo({ top: y, behavior: 'instant' }), i % 5 === 4 ? Math.random() * far : Math.random() * 1100);
-  await scroll(page, 690); await page.waitForTimeout(1800);
+  await scroll(page, BUILT); await page.waitForTimeout(1800);
   const a = await probe(page); await page.waitForTimeout(400); const b = await probe(page);
   check('200-step scroll storm leaves the renderer alive', !b.lost && b.frames > a.frames && b.build === 1, { build: b.build, frames: b.frames - a.frames });
 
@@ -148,9 +149,9 @@ for (const [width, height] of [[1440, 900], [1024, 768], [1920, 1080], [390, 844
   await page.waitForTimeout(400); const h3 = await probe(page);
   check('nothing is drawn in a hidden tab, and it resumes', h1.frames === h2.frames && h3.frames > h2.frames);
 
-  await scroll(page, 640); await page.reload({ waitUntil: 'load' }); await ready(page); await page.waitForTimeout(2500);
+  await scroll(page, BUILT); await page.reload({ waitUntil: 'load' }); await ready(page); await page.waitForTimeout(2500);
   const r = await probe(page), y = await page.evaluate(() => scrollY);
-  check('reload part-way down shows him made to that point', y > 600 && r.build > 0.95, { y, build: round(r.build) });
+  check('reload part-way down shows him made to that point', y > BUILT - 40 && r.build > 0.95, { y, build: round(r.build) });
   check('no console errors in this run', !page.problems.filter(p => !/context/i.test(p)).length, page.problems.join(' | '));
   await page.context().close();
 }
@@ -159,7 +160,7 @@ for (const [width, height] of [[1440, 900], [1024, 768], [1920, 1080], [390, 844
 {
   const page = await open(browser, { width: 1440, height: 900 });
   await page.goto(site, { waitUntil: 'load' }); await ready(page);
-  await scroll(page, 690); await page.waitForTimeout(1800);
+  await scroll(page, BUILT); await page.waitForTimeout(1800);
   const s = (await boxes(page)).stage, cx = s.l + s.w / 2, cy = s.t + s.h / 2;
   const clip = { x: s.l - 70, y: s.t - 20, width: s.w + 140, height: s.h + 40 };
   const shot = name => page.screenshot({ path: path.join(shots, 'act-' + name + '.png'), clip });
@@ -244,7 +245,7 @@ for (const [width, height] of [[1440, 900], [390, 844]]) {
   await page.goto(site, { waitUntil: 'load' }); await ready(page); await page.waitForTimeout(2500);
   const b = await boxes(page), p = await probe(page); await page.waitForTimeout(700); const q = await probe(page);
   await page.screenshot({ path: path.join(shots, 'reduced-motion.png') });
-  check('reduced motion: complete, still, not held', p.build === 1 && p.push === 1 && p.frames === q.frames && Math.abs(b.run.h - b.hero.h) < 1, { frames: q.frames - p.frames, pin: b.run.h - b.hero.h });
+  check('reduced motion: complete, still, not held', p.build === 1 && p.leave === 0 && p.frames === q.frames && Math.abs(b.run.h - b.hero.h) < 1, { frames: q.frames - p.frames, pin: b.run.h - b.hero.h });
   await page.mouse.click(b.stage.l + b.stage.w / 2, b.stage.t + b.stage.h / 2); await page.waitForTimeout(900);
   check('reduced motion: he still answers a click', (await probe(page)).playing !== null);
   check('reduced motion: no console errors', !page.problems.length, page.problems.join(' | '));

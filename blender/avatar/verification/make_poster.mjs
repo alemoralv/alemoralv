@@ -27,7 +27,7 @@ try {
     await ready(page);
     const { url, size } = await page.evaluate(async () => {
       const { portrait } = document.querySelector('[data-avatar-stage]'), { clientWidth: w, clientHeight: h } = portrait.canvas;
-      const image = new Image(); image.src = portrait.still(1, 1, w * 2, h * 2, { wide: w }); await image.decode();
+      const image = new Image(); image.src = portrait.still(1, w * 2, h * 2, { wide: w }); await image.decode();
       const out = Object.assign(document.createElement('canvas'), { width: w * 2, height: h * 2 }), pen = out.getContext('2d');
       pen.drawImage(image, 0, 0);
       // WebP keeps transparency without loss, which is most of the file: nine steps of it look the same.

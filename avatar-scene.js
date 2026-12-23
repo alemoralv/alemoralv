@@ -10,9 +10,10 @@
    same size. So the tone is made by how close the points stand, as a stippler
    makes it, and stays the same drawing from the whole figure to the face.
 
-   Where a point is, is a function of three numbers from the scroll: build (dust
-   to body), push (the camera comes in) and leave (body to dust again). Time adds
-   only the idle clip, a slow drift in the dust and a slight tremble. */
+   Where a point is, is a function of two numbers from the scroll: build (dust
+   to body) and leave (body to dust again). The camera does not move: he is seen
+   whole, head to foot, from first to last. Time adds only the idle clip, a slow
+   drift in the dust and a slight tremble. */
 import * as THREE from 'three';
 import { GLTFLoader } from './vendor/three/GLTFLoader.js';
 import { MeshoptDecoder } from './vendor/three/meshopt_decoder.module.js';
@@ -24,7 +25,7 @@ const FOV = 17;                               // a long lens: a portrait, not a 
 const HOME_YAW = -0.13;                       // he stands a touch open to the text beside him
 const ORBIT = 0.62;                           // the turn he makes while he is made
 const DRAG = 0.0085, DRAG_MAX = 7;
-const WHOLE = [-0.075, 1.035], BUST = [0.715, 1.022];   // what the camera frames, in heights of his own
+const WHOLE = [-0.075, 1.035];                // what the camera frames, in heights of his own: all of him
 const FINEST = 1.22;                          // CSS pixels between points where the ink is fullest
 const TOUCHES = 7;                            // the pointer, and where it has just been
 
@@ -36,7 +37,7 @@ const ease = (dt, rate) => 1 - Math.exp(-dt * rate);
 
 const COMMON = `
 uniform mat4 uBones[JOINTS];
-uniform float uTall, uBuild, uLeave, uFoot;
+uniform float uTall, uBuild, uLeave;
 mat4 held(vec4 bone, vec4 share){ return uBones[int(bone.x)]*share.x+uBones[int(bone.y)]*share.y+uBones[int(bone.z)]*share.z+uBones[int(bone.w)]*share.w; }
 float inBuild(float height, float chance){            // 0 dust, 1 in place: from the feet up, each in its own time
   float start=clamp(height*0.74+(chance-0.5)*0.30+0.06,0.0,1.0);
@@ -45,8 +46,8 @@ float inBuild(float height, float chance){            // 0 dust, 1 in place: fro
 float outBy(float height, float chance){              // 0 in place, 1 gone: loosened from below
   return clamp((uLeave*1.5-(chance*0.55+height*0.45))/0.5,0.0,1.0);
 }
-float margin(vec2 at){                                // thinned towards the sides and, close in, towards the foot: he is never cut off
-  return smoothstep(0.0,0.10,0.5-abs(at.x)*0.5)*(1.0-uFoot+uFoot*smoothstep(0.0,0.30,at.y*0.5+0.5));
+float margin(vec2 at){                                // thinned towards the sides: a gesture is never cut off
+  return smoothstep(0.0,0.10,0.5-abs(at.x)*0.5);
 }
 `;
 
@@ -284,7 +285,7 @@ export async function createAvatar(stage, options) {
       uBones: { value: skeleton.boneMatrices }, uTall: { value: tall }, uBuild: { value: 0 }, uLeave: { value: 0 },
       uLow: { value: cloud.position.clone() }, uSpan: { value: cloud.scale.x }, uPen: { value: facts.fine.head }, uNear: { value: near }, uFar: { value: far },
       uLight: { value: new THREE.Vector3(-0.52, 0.60, 0.61).normalize() }, uEye: { value: new THREE.Vector3() }, uView: { value: new THREE.Vector2(1, 1) },
-      uLens: { value: 1 }, uFinest: { value: FINEST }, uRatio: { value: 1 }, uTime: { value: 0 }, uFoot: { value: 0 }, uTremble: { value: calm ? 0 : 1 }, uStageWidth: { value: 1 },
+      uLens: { value: 1 }, uFinest: { value: FINEST }, uRatio: { value: 1 }, uTime: { value: 0 }, uTremble: { value: calm ? 0 : 1 }, uStageWidth: { value: 1 },
       uTouch: { value: Array.from({ length: TOUCHES }, () => new THREE.Vector4(0, 0, 0, 1)) },
       uPaper: { value: token('--board', '#f8faf6') }, uInk: { value: token('--chalk', '#20363e') }, uBlue: { value: token('--chalk-blue', '#285ec7') },
     };
@@ -314,20 +315,18 @@ export async function createAvatar(stage, options) {
     const camera = new THREE.PerspectiveCamera(FOV, 1, tall * 0.5, tall * 12);
     const view = { w: 1, h: 1 };
     let sharpest = 2, coarser = 1, slow = 0, counted = 0;   // what this device may spend; one that cannot keep up gets less
-    let push = 0, build = 0, leave = 0, wantBuild = 0, wantPush = 0, wantLeave = 0, slip = 0;
+    let build = 0, leave = 0, wantBuild = 0, wantLeave = 0, slip = 0;
     const HALF = Math.tan(THREE.MathUtils.degToRad(FOV / 2));
     function frame() {
-      const p = push * push * (3 - 2 * push);
-      const low = lerp(WHOLE[0], BUST[0], p), high = lerp(WHOLE[1], BUST[1], p);
-      const need = Math.max((high - low) * tall, lerp(0.56, 0.26, p) * tall / camera.aspect);
+      const [low, high] = WHOLE;
+      const need = Math.max((high - low) * tall, 0.56 * tall / camera.aspect);
       const distance = need / 2 / HALF, middle = (low + high) / 2 * tall;
-      const lift = lerp(0.115, 0.03, p) * distance;    // a standing photographer, slightly above the belt; at his eyes for the face
+      const lift = 0.115 * distance;                   // a standing photographer, slightly above the belt
       camera.position.set(0, middle + lift, Math.sqrt(distance * distance - lift * lift));
       camera.lookAt(0, middle, 0);
       camera.updateMatrixWorld();
       uniforms.uEye.value.copy(camera.position);
       uniforms.uLens.value = view.h / 2 / HALF;
-      uniforms.uFoot.value = smooth(0.1, 0.8, push);
       uniforms.uStageWidth.value = (WHOLE[1] - WHOLE[0]) * tall * camera.aspect * 1.04;
       uniforms.uFinest.value = FINEST * coarser;
       points.geometry.setDrawRange(0, count(FINEST * coarser * 0.92 * (distance - 0.16 * tall) / uniforms.uLens.value));
@@ -421,7 +420,7 @@ export async function createAvatar(stage, options) {
     function step(dt) {
       time += dt;
       const glide = (at, to, rate) => { const v = at + (to - at) * ease(dt, rate); return Math.abs(to - v) < 0.0004 ? to : v; };
-      build = glide(build, wantBuild, 9); push = glide(push, wantPush, 6); leave = glide(leave, wantLeave, 12);
+      build = glide(build, wantBuild, 9); leave = glide(leave, wantLeave, 12);
       uniforms.uBuild.value = clamp(build, 0, 1); uniforms.uLeave.value = clamp(leave, 0, 1);
       uniforms.uTime.value = calm ? 0 : time;
 
@@ -529,9 +528,9 @@ export async function createAvatar(stage, options) {
       fit(w, h, ratio);
       if (!disposed) step(0.0001);
     }
-    function setProgress(b, p, l, now) {
-      wantBuild = clamp(b, 0, 1); wantPush = clamp(p, 0, 1); wantLeave = clamp(l || 0, 0, 1);
-      if (now) { build = wantBuild; push = wantPush; leave = wantLeave; }
+    function setProgress(b, l, now) {
+      wantBuild = clamp(b, 0, 1); wantLeave = clamp(l || 0, 0, 1);
+      if (now) { build = wantBuild; leave = wantLeave; }
       wake();
     }
     function setActive(value) {
@@ -541,13 +540,13 @@ export async function createAvatar(stage, options) {
     }
     /* One still of a given state (blender/avatar/verification/make_poster.mjs):
        w x h pixels, drawn as it would stand on the page `wide` CSS pixels across. */
-    function still(b, p, w, h, { wide = w / 2, leave: l = 0, yaw = 0, type = 'image/png', quality } = {}) {
-      const was = [build, push, leave, wantBuild, wantPush, wantLeave];
+    function still(b, w, h, { wide = w / 2, leave: l = 0, yaw = 0, type = 'image/png', quality } = {}) {
+      const was = [build, leave, wantBuild, wantLeave];
       fit(wide, h * wide / w, w / wide);
-      build = wantBuild = b; push = wantPush = p; leave = wantLeave = l; look.amount = look.want = 0; turn = yaw; released = 0; spin = 0;
+      build = wantBuild = b; leave = wantLeave = l; look.amount = look.want = 0; turn = yaw; released = 0; spin = 0;
       step(0.0001);
       const image = canvas.toDataURL(type, quality);
-      [build, push, leave, wantBuild, wantPush, wantLeave] = was; turn = 0; view.w = 0; resize();
+      [build, leave, wantBuild, wantLeave] = was; turn = 0; view.w = 0; resize();
       return image;
     }
 
@@ -557,7 +556,7 @@ export async function createAvatar(stage, options) {
     if (disposed) throw Error('Disposed while compiling');
     step(0.0001);
     const probe = () => ({
-      active, frames, build, push, leave, want: [wantBuild, wantPush, wantLeave], turn, spin, yaw: table.rotation.y, look: [look.x * look.amount, look.y * look.amount], plays, playing: current?.getClip().name || null,
+      active, frames, build, leave, want: [wantBuild, wantLeave], turn, spin, yaw: table.rotation.y, look: [look.x * look.amount, look.y * look.amount], plays, playing: current?.getClip().name || null,
       tall, points: total, drawn: Math.min(total, points.geometry.drawRange.count), accents: chosen.length, stir: Math.max(...springs.map(s => Math.abs(s.s))), coarser,
       calls: renderer.info.render.calls, size: [canvas.width, canvas.height], ratio: renderer.getPixelRatio(), bones: Object.keys(bones).length, lost: renderer.getContext().isContextLost(),
     });

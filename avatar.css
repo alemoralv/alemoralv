@@ -14,8 +14,8 @@
 :root {
     --avatar-nav: 69px;             /* measured by avatar.js; these are the values it finds */
     --avatar-rest: var(--avatar-nav);
-    --avatar-pin: 76vh;
-    --avatar-pin: 76svh;
+    --avatar-pin: 64vh;
+    --avatar-pin: 64svh;
 }
 @media (max-width: 1100px) { :root { --avatar-nav: 107px; } }
 

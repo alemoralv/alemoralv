@@ -3,7 +3,8 @@
    and when to stop drawing.
 
    Wide screens: the opening is held still (position: sticky, avatar.css) for a
-   short extra distance and that distance is the timeline. Phones: nothing is
+   short extra distance and that distance is the timeline. He is seen whole the
+   whole time: nothing zooms. Phones: nothing is
    held; the timeline is the stage's own way up through the screen. Either way
    he lives inside the opening and leaves with it.
 
@@ -12,11 +13,11 @@
    is simply there), or nothing (a still image). If the live figure cannot be
    shown after all, avatar-scrub is removed and the still stands in. */
 
-const MODEL = 'assets/avatar/alex-points.glb?v=20261222f';   // bump with every new export
-const SCENE = './avatar-scene.js?v=20261222f';
+const MODEL = 'assets/avatar/alex-points.glb?v=20261223a';   // bump with every new export
+const SCENE = './avatar-scene.js?v=20261223a';
 
-const BUILD = [0.03, 0.80], PUSH = [0.68, 1];         // shares of the held distance (wide)
-const PHONE = { seen: 0.6, rest: 74, build: [0, 0.77], push: [0.66, 0.92] };   // from 60% of him in view to 74px under the top (phone)
+const BUILD = [0.03, 0.92];                           // share of the held distance (wide); the rest he simply stands
+const PHONE = { seen: 0.6, rest: 74, build: [0, 0.77] };   // from 60% of him in view to 74px under the top (phone)
 const LEAVE = [0.10, 0.62];                           // shares of him gone over the top: he is dust again before he is out of sight
 const TRIES = 3;
 
@@ -63,15 +64,15 @@ if (stage && hero && (root.classList.contains('avatar-scrub') || root.classList.
   }
 
   function progress() {
-    if (calm) return [1, 1, 0];
+    if (calm) return [1, 0];
     const gone = between(LEAVE, (held() - (stage.getBoundingClientRect().top)) / page.height);
     if (phone.matches) {
       // The front starts at his feet, so it waits until most of him is above the fold.
       const from = page.screen - page.height * PHONE.seen, at = (from - (page.top - scrollY)) / Math.max(120, from - PHONE.rest);
-      return [between(PHONE.build, at), between(PHONE.push, at), gone];
+      return [between(PHONE.build, at), gone];
     }
     const at = scrollY / page.end;
-    return [between(BUILD, at), between(PUSH, at), gone];
+    return [between(BUILD, at), gone];
   }
   function paint() {
     frame = 0;
