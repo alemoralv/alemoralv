@@ -13,8 +13,8 @@
    is simply there), or nothing (a still image). If the live figure cannot be
    shown after all, avatar-scrub is removed and the still stands in. */
 
-const MODEL = 'assets/avatar/alex-points.glb?v=20261223a';   // bump with every new export
-const SCENE = './avatar-scene.js?v=20261223a';
+const MODEL = 'assets/avatar/alex-points.glb?v=20261223b';   // bump with every new export
+const SCENE = './avatar-scene.js?v=20261223b';
 
 const BUILD = [0.03, 0.92];                           // share of the held distance (wide); the rest he simply stands
 const PHONE = { seen: 0.6, rest: 74, build: [0, 0.77] };   // from 60% of him in view to 74px under the top (phone)

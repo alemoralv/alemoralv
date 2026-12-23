@@ -1,7 +1,10 @@
 """Step 27 (Blender, round 4). Alex: "the waist is too thin". The torso ran in from the chest to a waist
 of 0.36 m and out again to the hips, an hourglass his photos do not show (ref_f: the shirt hangs straight).
 The trunk between the hip joints and the armpits is widened, most at the navel, by PEAK in width and a
-third of that in depth; arms, legs, shoulders and head keep every vertex. Run once on the round 3 file."""
+third of that in depth; arms, legs, shoulders and head keep every vertex. Run once on the round 3 file.
+
+Superseded: Alex found the straight column wrong too ("waist looks too wide and the part above it too thin").
+The current shape is 28_taper.py, which starts from the round 3 file again. Never run both on one file."""
 import bpy, numpy as np
 PEAK, DEEP = 0.15, 0.05                 # share added to the half-width and to the depth where the waist was narrowest
 LOW, FULL0, FULL1, HIGH = 0.96, 1.17, 1.21, 1.46   # metres above the floor: nothing below, all of it between, nothing above
