@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ex Avibus · the game in two minutes</title>
+<meta name="description" content="A two-minute video of one sky of Ex Avibus, a card game of omens. It has no sound.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#1B2133">
+<style>
+  :root { color-scheme: dark; }
+  html { background: #1B2133; }
+  body { margin: 0; background: #1B2133; color: #F2EAD9; font: 16px/1.5 Georgia, "Times New Roman", serif; }
+  main { max-width: 34rem; margin: 0 auto; padding: 0.75rem 0.75rem 3.5rem; }
+  img, video { display: block; max-width: 100%; height: auto; }
+  .sheet { width: 100%; margin: 0 0 0.75rem; border-radius: 3px; background: #F2EAD9; }
+  .sheet:first-child { background: #1B2133; }
+  nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 1.6rem 2.6rem; padding: 2rem 0 0; }
+  nav a { display: block; padding: 0.5rem 0.25rem; }
+  nav a:focus-visible { outline: 1px solid #B4904A; outline-offset: 4px; }
+  .top { display: flex; flex-direction: column; align-items: center; padding: 2.5rem 0 2rem; }
+  .film { width: 100%; aspect-ratio: 16 / 9; background: #000; border: 1px solid rgba(180, 144, 74, .55); border-radius: 3px; }
+  .wide { max-width: 60rem; }
+  .note { display: flex; justify-content: center; padding: 1.25rem 0 0; }
+</style>
+</head>
+<body>
+<main class="wide">
+<div class="top"><img src="/ex-avibus/label-head.png" width="330" height="210" alt="Ex Avibus, a game of omens"></div>
+<video class="film" controls playsinline muted preload="metadata" poster="/ex-avibus/video/poster.jpg" width="1920" height="1080">
+<source src="/ex-avibus/video/ExAvibus_demo.mp4" type="video/mp4">
+</video>
+<div class="note"><img src="/ex-avibus/label-two.png" width="200" height="23" alt="The game in two minutes"></div>
+<nav>
+<a href="/ex-avibus"><img src="/ex-avibus/label-rules.png" width="139" height="27" alt="Read the rules"></a>
+</nav>
+</main>
+</body>
+</html>
