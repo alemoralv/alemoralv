@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Stay · Alejandro Morera Alvarez</title>
+  <meta name="description" content="Stay, written and played on piano by Alejandro Morera Alvarez. Follow the score, slow the recording down or start at any bar.">
+  <link rel="canonical" href="https://alemoralv.com/stay">
+  <meta property="og:image" content="https://alemoralv.com/stay/poster.jpg">
+  <link rel="icon" href="/assets/daylight/favicon.svg">
+  <link rel="stylesheet" href="/music/music.css">
+</head>
+<body class="watch">
+  <header><a class="brand" href="/">alemoralv.</a><a href="/music/">← All music videos</a></header>
+  <main class="recital">
+    <div class="title"><h1>Stay</h1><p class="by">Alejandro Morera Alvarez</p></div>
+    <video aria-label="Stay, solo piano performance with synchronized sheet music" width="1920" height="1080" controls playsinline preload="metadata" poster="/stay/poster.jpg">
+      <a href="/stay/stream/stay.m3u8">Watch Stay</a>
+    </video>
+    <p id="error" role="alert" hidden>The video could not load. <a href="/stay">Try again</a></p>
+    <noscript><a href="/stay/stream/stay.m3u8">Play the recording</a></noscript>
+    <div class="practice" hidden>
+      <form>
+        <label for="bar">Go to bar</label>
+        <input type="number" id="bar" min="1" max="221" required inputmode="numeric" value="1">
+        <button type="submit">Go</button>
+      </form>
+      <label>Speed
+        <select id="speed">
+          <option value=".5">0.5×</option>
+          <option value=".75">0.75×</option>
+          <option value="1" selected>1×</option>
+        </select>
+      </label>
+    </div>
+    <p class="key"><span>Left hand</span><span>Right hand</span></p>
+  </main>
+  <script src="/stay/bars.js"></script>
+  <script src="/music/hls.light.min.js"></script>
+  <script>
+    const video = document.querySelector('video');
+    const form = document.querySelector('form');
+    const speed = document.querySelector('#speed');
+    const stream = '/stay/stream/stay.m3u8';
+    const failed = () => { document.querySelector('#error').hidden = false; };
+    if (video.canPlayType('application/vnd.apple.mpegurl')) {
+      video.src = stream;
+      video.addEventListener('error', failed);
+    } else if (window.Hls && Hls.isSupported()) {
+      const player = new Hls({maxBufferLength: 24, backBufferLength: 30});
+      player.loadSource(stream);
+      player.attachMedia(video);
+      player.on(Hls.Events.ERROR, (_,data) => { if (data.fatal) failed(); });
+    } else { failed(); }
+    video.addEventListener('playing', () => { document.querySelector('#error').hidden = true; });
+    if (window.barTimes) {
+      document.querySelector('.practice').hidden = false;
+      document.querySelector('#bar').max = window.barTimes.length;
+      form.addEventListener('submit', event => {
+        event.preventDefault();
+        const index = document.querySelector('#bar').valueAsNumber - 1;
+        const t = window.barTimes[index];
+        if (Number.isFinite(t)) {
+          const seek = () => { video.currentTime = Math.max(0, t - 0.10); };
+          if (video.readyState) seek();
+          else video.addEventListener('loadedmetadata', seek, {once: true});
+          video.play().catch(() => video.focus());
+        }
+      });
+      speed.addEventListener('change', () => { video.playbackRate = Number(speed.value); });
+      video.addEventListener('ratechange', () => {
+        if (![...speed.options].some(o => Number(o.value) === video.playbackRate))
+          speed.add(new Option(video.playbackRate + '×', String(video.playbackRate)));
+        speed.value = [...speed.options].find(o => Number(o.value) === video.playbackRate).value;
+      });
+    }
+  </script>
+</body>
+</html>
